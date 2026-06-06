@@ -1,0 +1,32 @@
+<section id="section-{{ section.id }}" class="announcement-bar ">
+  <div class="announcement-bar__inner  {%  if  section.settings.announcement_bar_full_width == true  %} page-width {% else %}  device-width {% endif %}">
+    <div class="announcement-bar__content">
+      {{ section.settings.announcement_bar_text}}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "announcement_bar_text",
+      "label": "Announcement Text",
+      "default": "Need Help? Call +44 (0)1527 579 111"
+    },
+    {
+      "type": "checkbox",
+      "id": "announcement_bar_full_width",
+      "label": "Device Width ",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar"
+    }
+  ]
+}
+{% endschema %}

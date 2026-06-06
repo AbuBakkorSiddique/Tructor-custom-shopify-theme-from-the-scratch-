@@ -1,0 +1,131 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "navigation_bar_type": "normal_dropdown_Menu",
+    "brand_logo": "shopify://shop_images/make-a-brand-logo.png",
+    "site_icon": "shopify://shop_images/make-a-brand-logo.png",
+    "select_heading_font": "sans_serif_n4",
+    "select_heading_font_size": 150,
+    "select_body_font_size": 150,
+    "social_media_icon_size": 24,
+    "facebook": "shopify://products/business-cards-14pt-profit-maximizer",
+    "twitter": "shopify://products/app-test-product",
+    "instagram": "shopify://products/app-test-product",
+    "linkedin": "shopify://products/both-physical-and-online",
+    "youtube": "shopify://products/app-test-product",
+    "tikTok": "",
+    "pinterest": "shopify://products/custom-demo-product",
+    "snapchat": "shopify://products/business-cards-14pt-profit-maximizer",
+    "reddit": "shopify://products/business-cards-14pt-profit-maximizer",
+    "github": "shopify://products/custom-demo-product",
+    "skype": "",
+    "cart_color": "scheme-6",
+    "cart_drawer_enable": true,
+    "social_media_enable": "enable",
+    "language_selector_enable": "enable",
+    "courrency_selector_enable": "enable",
+    "vimeo": "shopify://products/both-physical-and-online",
+    "color_background": "radial-gradient(rgba(137, 143, 239, 1), rgba(120, 196, 245, 1) 100%)",
+    "content_for_index": [],
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#ffffff",
+          "gradiant_background": "",
+          "text_color": "#121212",
+          "links": "#121212",
+          "icons": "#121212",
+          "primary_button": "#121212",
+          "primary_button_border": "#121212",
+          "primary_button_text": "#ffffff",
+          "secondary_button": "#ffffff",
+          "secondary_button_border": "#121212",
+          "secondary_button_text": "#121212"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#0b0e14",
+          "gradiant_background": "linear-gradient(180deg, rgba(26, 31, 43, 1), rgba(11, 14, 20, 1) 100%)",
+          "text_color": "#f8f9fa",
+          "links": "#3d8bff",
+          "icons": "#f8f9fa",
+          "primary_button": "#f8f9fa",
+          "primary_button_border": "#f8f9fa",
+          "primary_button_text": "#0b0e14",
+          "secondary_button": "rgba(0,0,0,0)",
+          "secondary_button_border": "#f8f9fa",
+          "secondary_button_text": "#f8f9fa"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#f5f2ed",
+          "gradiant_background": "",
+          "text_color": "#2d2926",
+          "links": "#2d2926",
+          "icons": "#2d2926",
+          "primary_button": "#2d2926",
+          "primary_button_border": "#2d2926",
+          "primary_button_text": "#f5f2ed",
+          "secondary_button": "#f5f2ed",
+          "secondary_button_border": "#2d2926",
+          "secondary_button_text": "#2d2926"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#052219",
+          "gradiant_background": "linear-gradient(135deg, #052219 0%, #0a3d2e 100%)",
+          "text_color": "#e9f5f2",
+          "links": "#c5a16f",
+          "icons": "#e9f5f2",
+          "primary_button": "#c5a16f",
+          "primary_button_border": "#c5a16f",
+          "primary_button_text": "#052219",
+          "secondary_button": "rgba(0,0,0,0)",
+          "secondary_button_border": "#e9f5f2",
+          "secondary_button_text": "#e9f5f2"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#f8f7ff",
+          "gradiant_background": "linear-gradient(180deg, #f8f7ff 0%, #efe9ff 100%)",
+          "text_color": "#2a1b3d",
+          "links": "#6e44ff",
+          "icons": "#2a1b3d",
+          "primary_button": "#6e44ff",
+          "primary_button_border": "#6e44ff",
+          "primary_button_text": "#ffffff",
+          "secondary_button": "#ffffff",
+          "secondary_button_border": "#6e44ff",
+          "secondary_button_text": "#6e44ff"
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#000000",
+          "gradiant_background": "",
+          "text_color": "#ffffff",
+          "links": "#ff6b00",
+          "icons": "#ff6b00",
+          "primary_button": "#ff6b00",
+          "primary_button_border": "#ff6b00",
+          "primary_button_text": "#000000",
+          "secondary_button": "rgba(0,0,0,0)",
+          "secondary_button_border": "#ffffff",
+          "secondary_button_text": "#ffffff"
+        }
+      }
+    }
+  }
+}

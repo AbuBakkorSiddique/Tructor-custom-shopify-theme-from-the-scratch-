@@ -1,0 +1,379 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Dawn",
+    "theme_version": "15.4.1",
+    "theme_author": "Shopify",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+
+    {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Layout Width  "
+      },
+      {
+        "type": "range",
+        "id": "select_page_width",
+        "label": "Width ",
+        "min": 1000,
+        "max": 1800,
+        "step": 100,
+        "unit": "rem",
+        "default": 1200
+      }
+    ]
+  },
+
+
+  {
+    "name": "t:navigation_bar.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "navigation_bar_type",
+        "label": "t:navigation_bar.navigation_bar_type",
+        "options": [
+          {
+            "value": "normal_dropdown_Menu",
+            "label": "t:navigation_bar.normal_dropdown_menu"
+          },
+          {
+            "value": "Drawer_Menu",
+            "label": "t:navigation_bar.Drawer_Menu"
+          },
+          {
+            "value": "mega_menu",
+            "label": "t:navigation_bar.mega_menu"
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+
+"name": "t:logo.name",
+"settings":[
+  {
+    "type":"header",
+    "content":"t:logo.brand_logo"
+  },
+  {
+    "type":"image_picker",
+    "id":"brand_logo",
+    "label":"t:logo.brand_logo"
+  },
+  {
+    "type":"range",
+    "id":"brand_logo_size",
+    "label":"t:logo.brand_logo_size",
+    "min":50,
+    "max":400,
+    "step":10,
+    "unit":"px",
+    "default":90
+  },
+
+    {
+      "type":"header",
+      "content":"t:logo.site_icon"
+    },
+  {
+    "type":"image_picker",
+    "id":"site_icon",
+    "label":"t:logo.site_icon_label"
+
+  }
+  
+]},
+
+  {
+    "name": "t:color.name",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "t:color.background_label",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color_background",
+            "id": "gradiant_background",
+            "label": "t:color.background_gradiant"
+          },
+          {
+            "type": "color",
+            "id": "text_color",
+            "label": "t:color.text_label",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "links",
+            "label": "t:color.links",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "icons",
+            "label": "t:color.icons",
+            "default": "#000000"
+          },
+          {
+            "type": "header",
+            "content": "t:color.primary_button_content"
+          },
+          {
+            "type": "color",
+            "id": "primary_button",
+            "label": "t:color.primary_button",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_border",
+            "label": "t:color.primary_button_border",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "primary_button_text",
+            "label": "t:color.primary_button_text",
+            "default": "#000000"
+          },
+          {
+            "type": "header",
+            "content": "t:color.secondary_button_content"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button",
+            "label": "t:color.secondary_button",
+            "default": "#ffffff"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_border",
+            "label": "t:color.secondary_button_border",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "secondary_button_text",
+            "label": "t:color.secondary_button_text",
+            "default": "#000000"
+          }
+        ],
+        "role": {
+          "text": "text_color",
+          "background": {
+            "solid": "background",
+            "gradient": "gradiant_background"
+          },
+          "links": "links",
+          "icons": "icons",
+          "primary_button": "primary_button",
+          "on_primary_button": "primary_button_text",
+          "primary_button_border": "primary_button_border",
+          "secondary_button": "secondary_button",
+          "on_secondary_button": "secondary_button_text",
+          "secondary_button_border": "secondary_button_border"
+        }
+      }
+    ]
+  },
+  {
+    "name": "t:typography.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:typography.heading_font"
+      },
+      {
+        "type": "font_picker",
+        "id": "select_heading_font",
+        "label": "t:typography.font_family",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "select_heading_font_size",
+        "label": "t:typography.heading_font_size",
+        "min": 100,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "header",
+        "content": "t:typography.body_font"
+      },
+      {
+        "type": "font_picker",
+        "id": "select_body_font",
+        "label": "t:typography.font_family",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "select_body_font_size",
+        "label": "t:typography.body_font_size",
+        "min": 100,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+
+  {
+    "name": "t:social_media.name",
+    "settings": [
+      {
+      "type":"header",
+      "content":"t:social_media.social_media_icon"
+      },
+      {
+     "type":"range",
+     "id": "social_media_icon_size",
+     "label":"t:social_media.set_icon_size",
+     "min":10,
+     "max": 120,
+     "step": 2,
+     "unit": "px",
+     "default":14
+
+
+      },
+      {
+      "type":"header",
+      "content":"t:social_media.social_media_links"
+
+      },
+      {
+        "type": "url",
+        "id": "facebook",
+        "label": "t:social_media.facebook"
+      },
+      {
+        "type": "url",
+        "id": "twitter",
+        "label": "t:social_media.twitter"
+      },
+      {
+        "type": "url",
+        "id": "instagram",
+        "label": "t:social_media.instagram"
+      },
+      {
+        "type": "url",
+        "id": "linkedin",
+        "label": "t:social_media.linkedin"
+      },
+      {
+        "type": "url",
+        "id": "youtube",
+        "label": "t:social_media.youtube"
+      },
+      {
+        "type": "url",
+        "id": "tikTok",
+        "label": "t:social_media.tikTok"
+      },
+      {
+        "type": "url",
+        "id": "pinterest",
+        "label": "t:social_media.pinterest"
+      },
+      {
+        "type": "url",
+        "id": "snapchat",
+        "label": "t:social_media.snapchat"
+      },
+      {
+        "type": "url",
+        "id": "reddit",
+        "label": "t:social_media.reddit"
+      },
+      {
+        "type": "url",
+        "id": "github",
+        "label": "t:social_media.github"
+      },
+      {
+        "type": "url",
+        "id": "skype",
+        "label": "t:social_media.skype"
+      }
+    ]
+  },
+  {
+
+  "name": "t:cart_settings.name",
+  "settings": [
+
+{
+"type": "color_scheme",
+"id": "cart_color",
+"label": "t:cart_settings.select_color",
+"default":"scheme-1"
+
+
+},
+
+
+
+
+  ]
+
+
+  },
+  {
+
+  "name": "Drawer",
+  "settings": [
+    {
+"type": "header",
+"content": "Drawer Setting"
+
+
+    },
+    {
+"type": "checkbox",
+"id": "cart_drawer_enable",
+"label": "Drawer Enable",
+"default":true
+
+
+    },
+    {
+
+ "type": "checkbox",
+ "id": "cart_note_enable",
+ "label": "Cart Note Enable",
+ "default":true
+
+    },
+    {
+
+   "type": "color_scheme",
+   "id": "drawer_background_color",
+   "label": "Drawer Color",
+   "default":"scheme-1"
+
+    }
+
+  ]
+
+  }
+]

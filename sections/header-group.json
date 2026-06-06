@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Header Group",
+  "type": "header",
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement_bar",
+      "settings": {}
+    },
+    "navigation_bar": {
+      "type": "navigation_bar",
+      "settings": {}
+    }
+    ,
+    "nav_section":{
+        "type":"nav_section"
+    },
+    "header_contact_banner":{
+      "type":"header_contact_banner"
+    }
+  },
+  "order": [
+    "announcement_bar",
+    "navigation_bar",
+    "nav_section",
+    "header_contact_banner"
+  ]
+}

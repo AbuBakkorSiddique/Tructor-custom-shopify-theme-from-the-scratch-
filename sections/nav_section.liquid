@@ -1,0 +1,90 @@
+<section id="section-{{ section.id }}" class="nav_section ">
+  <div class="nav_section__inner  {%  if  section.settings.nav_section_width == true  %} page-width {% else %}  device-width {% endif %}">
+    <div class="nav_section__content">
+      {% comment %}   nav menus ( parent menu )  {% endcomment %}
+      <div>
+        <div>
+          <span class="Heading_Nav">
+            Tractor Parts
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-chevron-down"
+              viewBox="0 0 16 16"
+            >
+              <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+            </svg>
+          </span>
+        </div>
+
+        <div>
+          <span class="Heading_Nav">
+            Tractor Parts
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="currentColor"
+              class="bi bi-chevron-down"
+              viewBox="0 0 16 16"
+            >
+              <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+      {% comment %}   nav menus  search bar   {% endcomment %}
+
+      <div class="nav_section_secondDIv">
+{% comment  %} div one   ----{% endcomment  %}
+       <div>
+        
+        <span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+  <line x1="3" y1="9" x2="7" y2="9" stroke-width="1.8" />
+  <line x1="2" y1="12" x2="8" y2="12" />
+  <line x1="4" y1="15" x2="7" y2="15" stroke-width="1.8" />
+  
+  <!-- ম্যাগনিফাইং গ্লাসের গোল বৃত্ত -->
+  <circle cx="14" cy="11" r="5" />
+  
+  <!-- ম্যাগনিফাইং গ্লাসের হ্যান্ডেল -->
+  <line x1="10.5" y1="14.5" x2="7" y2="18" />
+</svg>
+ Make/Model  </span>
+
+         
+       </div>
+{% comment  %} div two  ----{% endcomment  %}
+       <div>
+        <input type="search" placeholder="Search for parts by make, model, or part number" />
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": " Nav Section ",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "nav_section_width",
+      "label": "Device Width ",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": " Nav Section "
+    }
+  ]
+}
+{% endschema %}

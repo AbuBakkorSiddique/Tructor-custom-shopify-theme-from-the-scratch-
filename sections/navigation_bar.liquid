@@ -1,0 +1,27 @@
+<section id="section-{{ section.id }}" class="navigation_bar ">
+  <div class="navigation_bar__inner  {%  if  section.settings.navigation_bar_width == true  %} page-width {% else %}  device-width {% endif %}">
+    <div class="navigation_bar__content">
+
+        
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Navigation Bar ",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "navigation_bar_width",
+      "label": "Device Width ",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Navigation Bar "
+    }
+  ]
+}
+{% endschema %}

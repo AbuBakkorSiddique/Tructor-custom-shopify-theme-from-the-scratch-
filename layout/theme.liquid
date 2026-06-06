@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% if settings.site_icon != blank %}
+      <link rel="icon" type="image/png" href="{{settings.site_icon | image_url: width:32 , height:32  }}">
+    {% endif %}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- unless settings.select_heading_font.system? and settings.select_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {%- liquid
+      assign body_font_bold = settings.select_body_font | font_modify: 'weight', 'bold'
+      assign body_font_italic = settings.select_body_font | font_modify: 'style', 'italic'
+      assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+    -%}
+
+    {% comment %}
+      style is start
+    {% endcomment %}
+
+    {% style %}
+           {{ settings.select_body_font | font_face: font_display: 'swap'}}
+           {{  body_font_bold | font_face: font_display: 'swap' }}
+           {{  body_font_italic | font_face: font_display: 'swap' }}
+           {{  body_font_bold_italic | font_face: font_display: 'swap' }}
+           {{ settings.select_heading_font | font_face: font_display: 'swap' }}
+
+
+
+          :root{
+
+          --font-body-famify:{{ settings.select_body_font.family }},{{ settings.select_body_font.fallback_families }};
+          --font-body-weight:{{ settings.select_body_font.weight }};
+          --font-body-style:{{ settings.select_body_font.style }};
+          --font-body-weight-bold:{{  settings.select_body_font.weight | plus:300 | at_most:1000 }};
+
+
+          --font-heading-family:{{settings.select_heading_font.family }},{{ settings.select_heading_font.fallback_families }};
+          --font-heading-weight:{{ settings.select_heading_font.weight }};
+          --font-heading-style:{{ settings.select_heading_font.style }};
+
+
+            --font-body-scale: {{ settings.select_body_font_size | divided_by: 100.0 }};
+            --font-heading-scale: {{ settings.select_heading_font_size | times: 1.0 | divided_by: settings.select_body_font_size }};
+
+
+
+            --page-width: {{ settings.select_page_width | divided_by: 10 }}rem;
+
+            --social_media_icon-size: {{ settings.social_media_icon_size }}px;
+
+          }
+
+
+
+
+          {%- liquid
+
+       assign scheme_classes = ''
+        -%}
+
+          {%  for scheme in settings.color_schemes  %}
+
+           {% assign scheme_classes= scheme_classes | append: ', color-' | append: scheme.id %}
+          {% if forloop.index == 1 -%}
+          :root,
+           {%- endif %}
+
+            .color-{{ scheme.id }} {
+
+           --color-background: {{ scheme.settings.background.red }},{{ scheme.settings.background.green }},{{ scheme.settings.background.blue }};
+
+           {%  if  scheme.settings.gradiant_background != blank   %}
+               --gradient-background: {{ scheme.settings.gradiant_background }};
+           {%  else  %}
+             --gradient-background: {{ scheme.settings.background }};
+
+            {%endif  %}
+
+
+              {% liquid
+            assign background_color = scheme.settings.background
+            assign background_color_brightness = background_color | color_brightness
+            if background_color_brightness <= 26
+              assign background_color_contrast = background_color | color_lighten: 50
+            elsif background_color_brightness <= 65
+              assign background_color_contrast = background_color | color_lighten: 5
+            else
+              assign background_color_contrast = background_color | color_darken: 25
+            endif
+          %}
+
+          --color-text: {{ scheme.settings.text_color.red }},{{ scheme.settings.text_color.green }},{{ scheme.settings.text_color.blue }};
+         --color-background-contrast: {{ background_color_contrast.red }},{{ background_color_contrast.green }},{{ background_color_contrast.blue }};
+          --color-link: {{ scheme.settings.links.red }},{{ scheme.settings.links.green }},{{ scheme.settings.links.blue }};
+         --color-icon: {{ scheme.settings.icons.red }},{{ scheme.settings.icons.green }},{{ scheme.settings.icons.blue }};
+        --color-primary-button: {{ scheme.settings.primary_button.red }},{{ scheme.settings.primary_button.green }},{{ scheme.settings.primary_button.blue }};
+        --color-primary-button-border: {{ scheme.settings.primary_button_border.red }},{{ scheme.settings.primary_button_border.green }},{{ scheme.settings.primary_button_border.blue }};
+        --color-primary-button-text: {{ scheme.settings.primary_button_text.red }},{{ scheme.settings.primary_button_text.green }},{{ scheme.settings.primary_button_text.blue }};
+        --color-secondary-button: {{ scheme.settings.secondary_button.red }},{{ scheme.settings.secondary_button.green }},{{ scheme.settings.secondary_button.blue }};
+        --color-secondary-button-border: {{ scheme.settings.secondary_button_border.red }},{{ scheme.settings.secondary_button_border.green }},{{ scheme.settings.secondary_button_border.blue }};
+        --color-secondary-button-text: {{ scheme.settings.secondary_button_text.red }},{{ scheme.settings.secondary_button_text.green }},{{ scheme.settings.secondary_button_text.blue }};
+
+
+
+      }
+
+
+           {%endfor %}
+
+
+       {{ scheme_classes | prepend: 'body' }} {
+          color: rgba(var(--color-text), 0.75);
+          background-color: rgb(var(--color-background));
+        }
+    {% endstyle %}
+    {% comment %}
+      style is finish
+    {% endcomment %}
+
+
+
+    {%- unless settings.select_body_font.system? -%}
+      {% comment %}theme-check-disable AssetPreload{% endcomment %}
+      <link rel="preload" as="font" href="{{ settings.select_body_font | font_url }}" type="font/woff2" crossorigin>
+      {% comment %}theme-check-enable AssetPreload{% endcomment %}
+    {%- endunless -%}
+    {%- unless settings.select_heading_font.system? -%}
+      {% comment %}theme-check-disable AssetPreload{% endcomment %}
+      <link rel="preload" as="font" href="{{ settings.select_heading_font | font_url }}" type="font/woff2" crossorigin>
+      {% comment %}theme-check-enable AssetPreload{% endcomment %}
+    {%- endunless -%}
+
+
+  </head>
+  <body>
+
+
+     
+    {% sections 'header-group' %}
+
+    {{ content_for_layout }}
+
+     
+    {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
+   
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {% sections 'footer' %}
+
+  </body>
+</html>
