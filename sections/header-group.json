@@ -18,13 +18,14 @@
     "navigation_bar": {
       "type": "navigation_bar",
       "settings": {}
-    }
-    ,
-    "nav_section":{
-        "type":"nav_section"
     },
-    "header_contact_banner":{
-      "type":"header_contact_banner"
+    "nav_section": {
+      "type": "nav_section",
+      "settings": {}
+    },
+    "header_contact_banner": {
+      "type": "header_contact_banner",
+      "settings": {}
     }
   },
   "order": [

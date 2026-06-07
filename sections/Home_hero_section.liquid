@@ -1,1 +1,73 @@
-this is hero section 
+<section id="section-{{ section.id }}" class="home_hero_section ">
+  <header-slider
+    class="home_hero_section-wrapper"
+    data-desktop-slides="1"
+    data-mobile-slides="1"
+    data-navigation="true"
+    data-autoplay="true"
+    data-autoplay-delay="4000"
+    data-pagination="true"
+  >
+    <div class="home_hero_section__inner swiper {% if section.settings.home_hero_section_width == true %} page-width {% else %} device-width {% endif %}">
+      <div class="home_hero_section__content swiper-wrapper">
+        {% comment %} ---- start slide -----{% endcomment %}
+        {% for block in section.blocks %}
+          <div class="swiper-slide">
+            <a href="{{ block.settings.hero_link }}">
+              <img src="{{ block.settings.hero_dextop_image | image_url  }}" class="home_hero_image  home_hero_image_dextop" alt="Hero Image">
+            
+               <img src="{{ block.settings.hero_mobile_image | image_url  }}" class="home_hero_image home_hero_image_mobile" alt="Hero Image">
+       
+            </a>
+          </div>
+        {% endfor %}
+
+        {% comment %} ---- end slide ----- {% endcomment %}
+      </div>
+      <div class="swipercustom-pagination"></div>
+    </div>
+  </header-slider>
+</section>
+
+{% schema %}
+{
+  "name": " Home Hero Section ",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "home_hero_section_width",
+      "label": "Device Width ",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Add Slide",
+      "type": "add_slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "hero_dextop_image",
+          "label": "Hero  Image ( Dextop)"
+        },
+           {
+          "type": "image_picker",
+          "id": "hero_mobile_image",
+          "label": "Hero  Image ( Mobile)"
+        },
+        {
+          "type": "url",
+          "id": "hero_link",
+          "label": "Hero Link",
+          "default": "/"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": " Home Hero Section "
+    }
+  ]
+}
+{% endschema %}

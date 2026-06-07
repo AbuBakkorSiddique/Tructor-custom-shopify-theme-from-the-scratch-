@@ -7,6 +7,11 @@ class HeaderSlider extends HTMLElement {
     const isAutoplay = this.dataset.autoplay === "true"; 
     const autoplayDelay = parseInt(this.dataset.autoplayDelay) || 3000;
 
+
+const showPagination = this.dataset.pagination === "true"; 
+
+
+
     const swiperContainer = this.querySelector('.swiper');
     
     if (!swiperContainer) return;
@@ -37,6 +42,14 @@ class HeaderSlider extends HTMLElement {
         prevEl: this.querySelector('.swipercustom-button-prev'),
       };
     }
+
+if (showPagination) {
+  swiperOptions.pagination = {
+    el: this.querySelector('.swipercustom-pagination'),
+    clickable: true,
+  };
+}
+
 
     this.swiper = new Swiper(swiperContainer, swiperOptions);
   }

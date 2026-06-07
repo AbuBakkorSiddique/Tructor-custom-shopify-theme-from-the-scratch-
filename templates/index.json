@@ -11,7 +11,49 @@
   "sections": {
     "Home_hero_section": {
       "type": "Home_hero_section",
-      "settings": {}
+      "blocks": {
+        "add_slide_Yqeham": {
+          "type": "add_slide",
+          "settings": {
+            "hero_dextop_image": "shopify://shop_images/Banner3DESK.jpg",
+            "hero_mobile_image": "shopify://shop_images/Banner3MOB.jpg",
+            "hero_link": "/"
+          }
+        },
+        "add_slide_N8Ry9e": {
+          "type": "add_slide",
+          "settings": {
+            "hero_dextop_image": "shopify://shop_images/AgrilineFilterKitBannerDESK.jpg",
+            "hero_mobile_image": "shopify://shop_images/AgrilineFilterKitBannerMOB.jpg",
+            "hero_link": "/"
+          }
+        },
+        "add_slide_neFHg4": {
+          "type": "add_slide",
+          "settings": {
+            "hero_dextop_image": "shopify://shop_images/7589-Engine-DESK.jpg",
+            "hero_mobile_image": "shopify://shop_images/7589-Engine-MOB.jpg",
+            "hero_link": "/"
+          }
+        },
+        "add_slide_4GyHJq": {
+          "type": "add_slide",
+          "settings": {
+            "hero_dextop_image": "shopify://shop_images/Banner4DESK.jpg",
+            "hero_mobile_image": "shopify://shop_images/Banner4MOB.jpg",
+            "hero_link": "/"
+          }
+        }
+      },
+      "block_order": [
+        "add_slide_Yqeham",
+        "add_slide_N8Ry9e",
+        "add_slide_neFHg4",
+        "add_slide_4GyHJq"
+      ],
+      "settings": {
+        "home_hero_section_width": false
+      }
     }
   },
   "order": [

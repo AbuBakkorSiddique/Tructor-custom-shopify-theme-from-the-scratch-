@@ -160,15 +160,19 @@
     {% sections 'header-group' %}
 
     {{ content_for_layout }}
-
+   
+   {% section 'fotter_section' %}
      
+
+
+
     {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
    
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
 
-    {% sections 'footer' %}
+
 
   </body>
 </html>

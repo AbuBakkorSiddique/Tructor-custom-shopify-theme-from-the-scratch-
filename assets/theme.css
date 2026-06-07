@@ -181,14 +181,12 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-
 }
 
 .swipercustom-button-prev,
-.swipercustom-button-next{
-  display:none;
+.swipercustom-button-next {
+  display: none;
 }
-
 
 .header_contact_banner__content div span {
   font-size: 19px;
@@ -220,6 +218,267 @@ body {
 .header_contact_banner__content div span:nth-child(2):hover {
   color: rgb(90, 90, 90);
 }
+
+/*
+================================================
+------------------- HOme Hero Image  ----------
+===============================================
+
+*/
+.home_hero_image {
+  height: auto;
+  max-width: 100%;
+}
+
+.home_hero_image:hover {
+  opacity: 0.7;
+}
+
+.home_hero_section__inner {
+  position: relative !important;
+}
+
+.swipercustom-pagination {
+  position: absolute !important;
+  background: #ffffff;
+  padding: 8px 10px;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+  z-index: 10 !important;
+  width: auto !important;
+}
+
+.swipercustom-pagination .swiper-pagination-bullet {
+  width: 10px !important;
+  height: 10px !important;
+  background-color: #000000 !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+}
+
+.swipercustom-pagination .swiper-pagination-bullet-active {
+  background-color: #ff0000 !important;
+}
+
+.home_hero_image_dextop {
+  display: block;
+}
+.home_hero_image_mobile {
+  display: none;
+}
+
+/*
+================================================
+------------------- Footer Section   ----------
+===============================================
+
+*/
+
+.fotter_section__content {
+  background: #000000;
+  max-height: 470px;
+  display: flex;
+  color: #ffffff;
+  justify-content: start;
+  align-items: start;
+}
+
+.fotter_section_Dextop {
+  margin: 0;
+  padding: 56px 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+.fotter_section_Dextop .left_side ,
+ .fotter_section_Dextop .right_side {
+  width: 100%;
+  height: 100%;
+  display:flex;
+  justify-content:end;
+  align-items:start;
+  
+}
+
+.fotter_section_Dextop .left_side .left_side_container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-content: center;
+  align-items: start;
+  width: 100%;
+  height: 100%;
+
+}
+
+.fotter_section_Dextop .left_side div {
+
+}
+
+.left_side_container .Agriline,
+.left_side_container .Customers {
+display:flex;
+flex-direction:column;
+justify-content:start;
+align-items:start;
+
+}
+
+
+.left_side_container .Agriline div,
+.left_side_container .Customers div {
+  display: flex;
+  flex-direction: column;
+  gap:22px;
+  justify-content: start;
+  align-items: start;
+  text-align: start;
+  font-family: var(--font-heading-family);
+}
+.left_side_container .Customers div a,
+.left_side_container .Agriline div a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 21px;
+  padding: 0;
+  margin: 0;
+}
+
+.left_side_container .Customers p,
+.left_side_container .Agriline  p ,
+.left_side_container .sale_and_support p:nth-child(1) {
+  font-size: 18px;
+  font-weight: 400;
+  font-family: var(--font-heading-family);
+  margin-bottom:38px;
+  text-transform:uppercase;
+}
+
+.right_side_container{
+   width: 100%;
+  height: 100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:end;
+}
+
+.right_side_container .social_media{
+  display:flex;
+  gap:14px;
+}
+.right_side_container .social_media a {
+
+  text-decoration:none;
+}
+
+.right_side_container p{
+  font-weight: 300;
+  font-family: var(--font-heading-family);
+  font-size:13px;
+}
+
+
+.sale_and_support p:nth-child(2) {
+padding:0;
+margin:0;
+margin-bottom:20px;
+ font-weight: 300;
+  font-family: var(--font-heading-family);
+  font-size:12px;
+  line-height:21px;
+
+
+}
+
+/* .sale_and_support div{
+  dispaly:flex !important ;
+  flex-direction:column;
+  gap:6px;
+} */
+
+.sale_and_support div .whats_app_heading{
+  dispaly:flex;
+  gap:55px;
+  font-size:13px;
+    font-family: var(--font-heading-family);
+   font-weight: 400;
+   margin-bottom:4px;
+
+}
+.sale_and_support div .whats_app_heading svg{
+  margin-right:4px;
+}
+
+.sale_and_support div .whats_app_link {
+
+  text-decoration:none;
+  color:#ffffff;
+    font-size:13px;
+    font-family: var(--font-heading-family);
+   font-weight: 400;
+   font-style:italic;
+  padding-bottom:40px;
+}
+
+.sale_and_support div .one{
+    font-size:12px;
+    font-family: var(--font-heading-family);
+   font-weight: 400;
+   line-height:16.6px;
+   padding:0;
+   margin:3px 0;
+   
+}
+
+.sale_and_support div .two{
+      font-size:13.5px;
+    font-family: var(--font-heading-family);
+   font-weight: 300;
+   line-height:21px;
+   padding:0;
+   margin:0;
+   color:rgb(255, 0, 0);
+
+}
+
+.sale_and_support div .three{
+        font-size:13.5px;
+    font-family: var(--font-heading-family);
+   font-weight: 300;
+   line-height:21px;
+   font-style:italic;
+   color:rgb(151, 151, 151);
+   padding:0;
+   margin:0;
+   margin-bottom:22px;
+}
+
+.sale_and_support .shopping_badge_heading{
+    font-size:18px;
+    font-family: var(--font-heading-family);
+   font-weight: 400;
+   line-height:18px;
+   padding:0;
+   margin:0;
+   margin-bottom:22px;
+   text-transform:uppercase;
+}
+
 
 /*
 =============================================================
@@ -260,7 +519,6 @@ body {
 
 */
 
-
   .header_contact_banner__content div span {
     font-size: 15px;
     font-weight: 400;
@@ -271,47 +529,57 @@ body {
     gap: 8px;
   }
 
+  .header_contact_banner__inner {
+    min-height: 50px;
+    background: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
 
-.header_contact_banner__inner {
-  min-height: 50px;
-  background: #000000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
+  .swipercustom-button-prev,
+  .swipercustom-button-next {
+    height: 30px;
+    width: 16px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-.swipercustom-button-prev,
-.swipercustom-button-next {
-  height: 30px;
-  width: 16px;
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  .swipercustom-button-prev {
+    left: 20px;
+  }
 
-.swipercustom-button-prev {
-  left: 20px;
-}
+  .swipercustom-button-next {
+    right: 20px;
+  }
 
-.swipercustom-button-next {
-  right: 20px;
-}
+  .swipercustom-button-prev svg,
+  .swipercustom-button-next svg {
+    fill: red;
+    color: #ffffff;
 
-.swipercustom-button-prev svg,
-.swipercustom-button-next svg {
-  fill: red;
-  color: #ffffff;
+    stroke: red;
+    stroke-width: 1.5px;
+  }
 
-  stroke: red;
-  stroke-width: 1.5px;
-}
+  /*
+================================================
+------------------- HOme Hero Image  ----------
+===============================================
 
+*/
 
-
+  .home_hero_image_dextop {
+    display: none;
+  }
+  .home_hero_image_mobile {
+    display: block;
+  }
 }

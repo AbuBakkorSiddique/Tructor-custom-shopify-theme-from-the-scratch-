@@ -34,6 +34,20 @@
     "courrency_selector_enable": "enable",
     "vimeo": "shopify://products/both-physical-and-online",
     "color_background": "radial-gradient(rgba(137, 143, 239, 1), rgba(120, 196, 245, 1) 100%)",
+    "sections": {
+      "fotter_section": {
+        "type": "fotter_section",
+        "settings": {
+          "fotter_section_width": false,
+          "agriline_menus": "agriline",
+          "customer_menus": "customers",
+          "facebook": "/",
+          "twitter": "/",
+          "youtube": "/",
+          "whats_app_link": "#"
+        }
+      }
+    },
     "content_for_index": [],
     "color_schemes": {
       "scheme-1": {
