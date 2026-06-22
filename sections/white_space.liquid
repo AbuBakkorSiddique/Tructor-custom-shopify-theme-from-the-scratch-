@@ -1,0 +1,29 @@
+<section id="section-{{ section.id }}" class="white_space_content_section ">
+  <div class="white_space_content_section__inner  {% if section.settings.white_space_section_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="white_space_section__content  ">
+      {% comment %} content start ----- {% endcomment %}
+
+      {% comment %} content end  ----- {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": " White Space   ",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "white_space_content_section_width",
+      "label": "Device Width ",
+      "default": false
+    }
+  ],
+
+  "presets": [
+    {
+      "name": " White Space  "
+    }
+  ]
+}
+{% endschema %}

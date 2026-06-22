@@ -1,0 +1,66 @@
+{% style %}
+  .normal_text_content_section__content-{{section.id}}{
+   background-color:{{ section.settings.background_color }};
+  }
+{% endstyle %}
+
+
+
+<section id="section-{{ section.id }}" class="normal_text_content_section ">
+  <div class="normal_text_content_section__inner  {% if section.settings.normal_text_content_section_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="normal_text_content_section__content normal_text_content_section__content-{{ section.id }} ">
+      {% comment %} content start ----- {% endcomment %}
+
+<div>
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'content' %}
+            <span>{{ block.settings.text }}</span>
+        {% endcase %}
+      {% endfor %}
+
+    </div>
+
+      {% comment %} content finish  ----- {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": " Normal Text Content   ",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "normal_text_content_section_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+    "type": "color",
+    "id": "background_color",
+    "label": "Background Color"
+    
+    }
+  ],
+  "blocks": [
+    {
+      "name": "content",
+      "type": "content",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": " Normal Text Content   "
+    }
+  ]
+}
+{% endschema %}

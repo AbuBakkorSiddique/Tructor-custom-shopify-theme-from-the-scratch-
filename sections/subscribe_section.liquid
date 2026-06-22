@@ -1,0 +1,87 @@
+<section id="section-{{ section.id }}" class="subscribe_section ">
+  <div class="subscribe_section__inner  {% if section.settings.subscribe_section_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="subscribe_section__content ">
+      {% comment %} content area start  {% endcomment %}
+      <div class="subscribe_section__content_left">
+        <strong> Receive Our Latest Offers & Advice</strong>
+        {% form 'customer', class: 'newsletter-form' %}
+          {% comment %} {%- if form.posted_successfully? -%}
+            <p class="form-success" style="color: green; margin-bottom: 15px;">
+             Form submitted successfully
+            </p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <p class="form-error" style="color: red; margin-bottom: 15px;">
+              {{ form.errors.translated_fields.email | capitalize }}
+              {{ form.errors.messages.email }}
+            </p>
+          {%- endif -%} {% endcomment %}
+
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          <div class="input-group" style="display: flex; gap: 10px; max-width: 400px;">
+            <input
+              type="email"
+              name="contact[email]"
+              id="NewsletterForm-{{ section.id }}"
+              class="input-group__field"
+              value="{{ form.email }}"
+              placeholder="My  email is...."
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              required
+             
+            >
+            <button
+              type="submit"
+              name="commit"
+              id="Subscribe-{{ section.id }}"
+              class="button"
+              style="  color: #fff; border: none;  cursor: pointer;"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                class="bi bi-chevron-right"
+                viewBox="0 0 16 16"
+              >
+                <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
+              </svg>
+            </button>
+          </div>
+        {% endform %}
+      </div>
+
+      <div class="subscribe_section__content_right">
+        <h4>Independent Customer Reviews</h4>
+        <div>⭐⭐⭐⭐⭐</div>
+      </div>
+
+      {% comment %} content area  finish {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": " Email  Subscribe  ",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "subscribe_section_width",
+      "label": "Device Width ",
+      "default": false
+    }
+  ],
+
+  "presets": [
+    {
+      "name": " Email  Subscribe  "
+    }
+  ]
+}
+{% endschema %}

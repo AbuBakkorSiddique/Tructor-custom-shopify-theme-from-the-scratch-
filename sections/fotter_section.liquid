@@ -77,7 +77,85 @@
           </div>
         </div>
       </div>
-      <div class="fotter_section_Mobile"></div>
+      <div class="fotter_section_Mobile">
+        
+        <div class="fotter_section_Mobile_container">
+        
+         {% comment  %} mobile social media ------------{% endcomment  %}
+            <div class="social_media_mobile">
+              {% if section.settings.facebook %}
+                <a href="{{ section.settings.facebook }}">
+                  <img src="https://cdn.shopify.com/s/files/1/1062/9781/9468/files/facebook-icon.svg?v=1780837364">
+                </a>
+              {% endif %}
+              {% if section.settings.twitter %}
+                <a href="{{ section.settings.twitter }}">
+                  <img src="https://cdn.shopify.com/s/files/1/1062/9781/9468/files/twitter-icon.svg?v=1780837442">
+                </a>
+              {% endif %}
+              {% if section.settings.youtube %}
+                <a href="{{ section.settings.youtube }}">
+                  <img src="https://agrilineproducts.com/static/version1779110100/frontend/AgrilineProducts/default/en_GB/images/svg/youtube-icon.svg">
+                </a>
+              {% endif %}
+            </div>
+
+            {% comment  %} ------------- collapsable content -------------{%  endcomment  %}
+
+{% for block in section.blocks %}
+  {% case block.type %}
+    {% when 'accordion_content' %}
+      
+      <collapsable-accordion>
+        <div class="accordion-header-slot">
+          <h3>{{ block.settings.header }}</h3>
+          
+          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+          </svg>
+        </div>
+
+        <div class="accordion-content-slot">
+          {% if block.settings.sub_heading != blank %}
+            <h4>{{ block.settings.sub_heading }}</h4>
+          {% endif %}
+
+          {% if block.settings.link_list != blank %}
+            <ul>
+              {% for item in block.settings.link_list.links %}
+                <li>
+                  <a href="{{ item.url }}">{{ item.title }}</a> </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </collapsable-accordion>
+
+  {% endcase %}
+{% endfor %}
+
+
+{% comment  %} ---------payment icons area -------------{% endcomment  %}
+
+<div class="mobile_payment_carts">
+
+  <h4>  Safe Shopping </h4>
+  <img src="https://cdn.shopify.com/s/files/1/1062/9781/9468/files/svgviewer-png-output_5.png?v=1780838529">
+
+  </div>
+
+  {% comment  %}-------- finishing text -------{%  endcomment  %}
+<div class="mobile_end_text">
+<p>© Agriline 2022</p>
+  </div>
+
+         
+
+        </div>
+       
+
+
+      </div>
 
       {% comment %} content area {% endcomment %}
     </div>
@@ -126,6 +204,36 @@
     
     }
   ],
+   "blocks": [
+    {
+    "name":"accordion_content",
+    "type": "accordion_content",
+    "settings": [
+      {
+       "type": "text",
+       "id": "header",
+       "label": "Header"
+      
+      
+      },
+      {
+       "type": "text",
+       "id": "sub_heading",
+       "label": "Sub Heading"
+      
+      },
+      {
+      "type":"link_list",
+      "id": "link_list",
+      "label": "Link List"
+
+      
+      }
+    ]
+    
+    
+    }
+   ],
 
   "presets": [
     {

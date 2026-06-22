@@ -1,0 +1,67 @@
+<section id="section-{{ section.id }}" class="homepage_feature_collection_section ">
+  <div class="homepage_feature_collection_section__inner  {% if section.settings.homepage_feature_collection_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="homepage_feature_collection_section__content ">
+      {% comment %} content area {% endcomment %}
+      <div class="main_area">
+        {% for singe_collection in section.settings.collection_list limit: 9 %}
+          {% if singe_collection.metafields.custom.collection_type.value contains 'accessories' %}
+            <div class="single_collection">
+              <a href="{{  singe_collection.url}}">
+ {{ singe_collection.featured_image | image_url: width: 800 | image_tag: 
+  widths: '360, 540, 720, 900',
+  loading: 'lazy',
+  sizes: '(min-width: 768px) 50vw, 100vw',
+  class: 'responsive-img'
+}}
+                <span> {{ singe_collection.title }} </span>
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        <div class="single_collection single_collection_button">
+          <a href="{{ routes.collections_url }}">
+            <img src="https://agrilineproducts.com/static/version1781174293/frontend/AgrilineProducts/default/en_GB/images/svg/plus.svg">
+            <span> {{  section.settings.text }} </span>
+          </a>
+        </div>
+      </div>
+
+      {% comment %} content area {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection(Home)",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "homepage_feature_collection_section_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+    "type": "collection_list",
+    "id": "collection_list",
+    "label": "Select Collection"
+    
+    },
+    {
+    "type": "text",
+    "id": "text",
+    "label": "Button Label",
+    "default":"View All Accessories"
+    
+    }
+    
+  ],
+
+  "presets": [
+    {
+      "name": "Featured Collection(Home)"
+    }
+  ]
+}
+{% endschema %}

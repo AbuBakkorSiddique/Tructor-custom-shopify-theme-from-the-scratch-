@@ -37,6 +37,19 @@
     "sections": {
       "fotter_section": {
         "type": "fotter_section",
+        "blocks": {
+          "accordion_content_kAkXrU": {
+            "type": "accordion_content",
+            "settings": {
+              "header": "Useful Information",
+              "sub_heading": "Agriline",
+              "link_list": "agriline"
+            }
+          }
+        },
+        "block_order": [
+          "accordion_content_kAkXrU"
+        ],
         "settings": {
           "fotter_section_width": false,
           "agriline_menus": "agriline",

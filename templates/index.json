@@ -54,9 +54,95 @@
       "settings": {
         "home_hero_section_width": false
       }
+    },
+    "homepage_feature_collection": {
+      "type": "homepage_feature_collection",
+      "settings": {
+        "homepage_feature_collection_section_width": false,
+        "collection_list": [
+          "tractor-trailer-lighting",
+          "tractor-cab-parts",
+          "tractor-seating",
+          "hydraulics",
+          "linkage-1",
+          "pto-shafts-and-parts",
+          "implements",
+          "implement-parts",
+          "compact-tractor-parts"
+        ],
+        "text": "View All Accessories"
+      }
+    },
+    "white_space": {
+      "type": "white_space",
+      "settings": {
+        "white_space_content_section_width": false
+      }
+    },
+    "normal_text_content_qUrnjr": {
+      "type": "normal_text_content",
+      "blocks": {
+        "content_JtBtJN": {
+          "type": "content",
+          "settings": {
+            "text": "Agriline Products Ltd is one of the largest suppliers of Quality Tractor Parts for Modern, Classic and Vintage Tractors in the UK."
+          }
+        },
+        "content_xkgYGp": {
+          "type": "content",
+          "settings": {
+            "text": "Our range of over 15,000 Agri parts covers manufacturers such as Ferguson, Massey Ferguson, Fordson, Ford, New Holland, Case IH, International, John Deere, David Brown, Zetor, JCB, Fiat, Leyland, Nuffield, McCormick, Deutz and Kubota.  Agriline supply Engine Parts, Tractor Paint, Tractor Tyres, Electrical parts, Gaskets, Fuel Pumps, Cab Glass, Mudguards, Clutch Kits, Brake discs, Axle and Hydraulic Pumps and spares."
+          }
+        },
+        "content_8kwkc6": {
+          "type": "content",
+          "settings": {
+            "text": "All parts are available to purchase online, and stock items are available for next day delivery. Mower blades, hay tines, plough parts and mower flails make up our range of implement spares.TRACTOR SPARES | TRAKTOR RESERVEDELE ENGLAND | PIESE DE TRACTOR | TRACTOR PARTS | PARTES DEL TRACTOR | TRACTOR ONDERDELEN | PIECES DE TRACTEUR"
+          }
+        }
+      },
+      "block_order": [
+        "content_JtBtJN",
+        "content_xkgYGp",
+        "content_8kwkc6"
+      ],
+      "name": " Normal Text Content   ",
+      "settings": {
+        "normal_text_content_section_width": false,
+        "background_color": "#f3f3f3"
+      }
+    },
+    "normal_text_content": {
+      "type": "normal_text_content",
+      "blocks": {
+        "content_DPgmrG": {
+          "type": "content",
+          "settings": {
+            "text": "All parts listed are Agriline Parts and are not manufactured by the original equipment manufacturer unless otherwise stated. Original equipment names, part numbers and descriptions are quoted for reference purposes only and are not listed to suggest that they are made by the original equipment manufacturer."
+          }
+        }
+      },
+      "block_order": [
+        "content_DPgmrG"
+      ],
+      "settings": {
+        "normal_text_content_section_width": false,
+        "background_color": "#dcdcdc"
+      }
+    },
+    "subscribe_section": {
+      "type": "subscribe_section",
+      "settings": {
+        "subscribe_section_width": false
+      }
     }
   },
   "order": [
-    "Home_hero_section"
+    "Home_hero_section",
+    "homepage_feature_collection",
+    "white_space",
+    "normal_text_content_qUrnjr",
+    "normal_text_content",
+    "subscribe_section"
   ]
 }
