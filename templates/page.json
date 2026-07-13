@@ -1,0 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "contact_page_section": {
+      "type": "contact_page_section",
+      "blocks": {
+        "side_bar_menu_BCq6hk": {
+          "type": "side_bar_menu",
+          "settings": {
+            "select_sidebar_links": "agriline"
+          }
+        },
+        "side_bar_menu_eFf7MX": {
+          "type": "side_bar_menu",
+          "settings": {
+            "select_sidebar_links": "customers"
+          }
+        }
+      },
+      "block_order": [
+        "side_bar_menu_BCq6hk",
+        "side_bar_menu_eFf7MX"
+      ],
+      "settings": {
+        "contact_page_section_width": false,
+        "page_heading": "Contact Us",
+        "content_area": "<p>If you have a question, please contact us using either the form or the email address given below. We aim to reply to all enquiries within one working day.<br/><br/>If you would prefer to speak to us, please call the telephone numbers given below. If we are unable to pick up, or you call when we are closed, you will be given the option to leave a message. We aim to reply to all messages within one working day, although at busy times of the year we may take longer.<br/><br/></p>",
+        "form_heading": "send us a message",
+        "banner_area": "shopify://shop_images/Screenshot_2019-06-05_at_14.38.42.png",
+        "contact_page_store_details": "<h3>head office </h3><p>Agriline Products Ltd - Tractor Spare Parts<br/>Unit 15 Harris Business Park<br/>Hanbury Road, Stoke Prior<br/>Bromsgrove, B60 4DJ,<br/>United Kingdom</p><h3>Sales</h3><p>Email   <a href=\"mailto:sales@agrilineproducts.com\">sales@agrilineproducts.com</a></p><p></p><p>Phone   <a href=\"tel:+44 (0)1527 579 111\">+44 (0)1527 579 111</a></p><h3>Accounts </h3><p>Email  <a href=\"mailto:accounts@agrilineproducts.com\">accounts@agrilineproducts.com</a></p><p>Phone  <a href=\"tel:01527 579 138\">01527 579 138</a></p><h3>Purchasing</h3><p>Email <a href=\"mailto:purchasing@agrilineproducts.com\">purchasing@agrilineproducts.com</a></p><p>Phone  <a href=\"tel:01527 579 143\">01527 579 143</a></p><h3>Contact Us Form</h3><p>Email <a href=\"mailto:ContactForm@agrilineproducts.com\">ContactForm@agrilineproducts.com</a></p>",
+        "contact_page_store_details_right": "<p><strong>UK trade counter</strong></p><p>Due to a huge increase in sales we now only offer a click and collect style of operation, this is to ensure we are still able to meet our demands.<br/><strong>WhatsApp</strong></p><p><a href=\"https://wa.me/447856427226\" target=\"_blank\">+44 7856 427226</a></p><p>Sales enquiries only. We can only receive messages; calls cannot be answered.<br/><br/>Agriline opening hours have changed<br/><strong>monday - thursday</strong></p><p>9:00am - 5:30pm<br/><strong>Friday</strong></p><p>9:00am - 5:00pm</p><p><strong>Saturday & Sunday</strong></p><p><em>closed</em><br/></p>",
+        "iframe_area": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2439.9205060658232!2d-2.0756922842007466!3d52.29929727977295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4870ec7e1cbdf435%3A0xb12d20f57a22c2ab!2sAgriline+Products+Ltd!5e0!3m2!1sen!2suk!4v1562839141257!5m2!1sen!2suk\" width=\"600\" height=\"450\" frameborder=\"0\" style=\"border:0\" allowfullscreen=\"\"></iframe>"
+      }
+    }
+  },
+  "order": [
+    "contact_page_section"
+  ]
+}

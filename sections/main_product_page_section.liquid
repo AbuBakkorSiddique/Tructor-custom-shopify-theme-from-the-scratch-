@@ -1,0 +1,553 @@
+{% comment %}
+  Fancy Box initialigation
+{% endcomment %}
+
+{{ 'fancybox.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'fancybox.umd.js' | asset_url }}" defer="defer"></script>
+
+{% comment %}
+  Main Section Code Area
+{% endcomment %}
+<section id="section-{{ section.id }}" class="main_product_page_section_section ">
+  <div class="main_product_page_section_section__inner  {% if section.settings.main_product_page_section_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="main_product_page_section_section__content main_product_page_section_section__content-{{ section.id }}">
+      {% comment %} content area start  {% endcomment %}
+
+      {% comment %}
+        only for mobile product title and port number + models
+      {% endcomment %}
+      <div class="product_title mobile">
+        <h1>{{ product.title }}</h1>
+
+        {% assign single_model_items = product.metafields.custom.product_models_number.value %}
+        {% if single_model_items != blank %}
+          <p>
+            MODELS
+            {% for single_item in single_model_items %}
+              {{ single_item -}}
+              {%- unless forloop.last %}, {% endunless %}
+            {% endfor %}
+          </p>
+        {% endif %}
+        {% assign product_part_number = product.metafields.custom.product_part_number.value %}
+        {% if product_part_number != blank %}
+          <p>Part No. {{ product_part_number }}</p>
+        {% endif %}
+      </div>
+
+      {% comment %}
+        media gellary
+      {% endcomment %}
+      <div class="media_gelary">
+        <div class="media_gallery_container product_page_media_Gelary_Container">
+          <div class="swiper main-product-slider">
+            <div class="swiper-wrapper">
+              {% for image in product.images %}
+                <div class="swiper-slide">
+                  <a href="{{ image | image_url:master }}" data-fancybox="product-gallery">
+                  
+                    <img src="{{ image | image_url:master }}" alt="{{ product.title | escape }}" loading="lazy">
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+            {% if product.images.size > 1 %}
+              <div class="custom-swiper-nav custom-left">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </div>
+              <div class="custom-swiper-nav custom-right">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="swiper product-thumbnails-slider">
+            <div class="swiper-wrapper">
+              {% for image in product.images %}
+                <div class="swiper-slide">
+                  <div class="thumb-img-wrapper">
+                    <img src="{{ image | image_url:master}}" alt="Thumbnail-{{ forloop.index }}" loading="lazy">
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% comment %}
+        product details
+      {% endcomment %}
+      <div class="product_details">
+        <div class="product_title dextop">
+          <h1>{{ product.title }}</h1>
+
+          {% assign single_model_items = product.metafields.custom.product_models_number.value %}
+          {% if single_model_items != blank %}
+            <p>
+              MODELS
+              {% for single_item in single_model_items %}
+                {{- single_item -}}
+                {%- unless forloop.last -%} , {%- endunless -%}
+              {% endfor %}
+            </p>
+          {% endif %}
+          {% assign product_part_number = product.metafields.custom.product_part_number.value %}
+          {% if product_part_number != blank %}
+            <p>Part No. {{ product_part_number }}</p>
+          {% endif %}
+        </div>
+
+        <div class="custom-product-description">
+          {{ product.description | safe }}
+        </div>
+
+        {% assign product_info_before_delivary_accordion = product.metafields.custom.before_delivary_accordion_content %}
+
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'accordion' %}
+              <div class="Product_page_delivary_accordion dextop">
+                {% if product_info_before_delivary_accordion != blank %}
+                  <div class="accordion_header_content">
+                    {{ product_info_before_delivary_accordion | metafield_tag }}
+                  </div>
+                {% endif %}
+
+                <accordion-item>
+                  <button class="accordion-header" slot="header">
+                    <span class="heading"> {{ block.settings.accordion_header_title }}</span>
+                    <span class="accordion-icon"></span>
+                  </button>
+                  <div class="accordion-content" slot="content">
+                    <div>{{ block.settings.accordion_content }}</div>
+                  </div>
+                </accordion-item>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+      {% comment %}
+        product form area
+      {% endcomment %}
+
+      <div class="product_form_area">
+        <div class="product_form_area_mainDiv">
+          <span class="product_price"> {{ product.price | money }} Exc VAT </span>
+          {% form 'product', product, class: 'product_page_main_form' %}
+{% if product.has_only_default_variant or product.variants.size == 1 %}
+  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+{% endif %}
+
+            <input type="number" name="quantity" value="1" min="1" class="quantity_selector">
+
+            <button
+              type="submit"
+              name="add"
+              {% unless product.selected_or_first_available_variant.available %}
+                disabled
+              {% endunless %}
+              class="add_to_cartButton"
+            >
+              {% if product.selected_or_first_available_variant.available %} ADD TO CART {% else %} SOLD OUT {% endif %}
+            </button>
+            {% comment %}
+              this one is blank div for design
+            {% endcomment %}
+            <div class="varint_selector_area">
+              {% if product.variants.size > 1 %}
+                <select name="id" class="varint_selector_area_selector">
+                  {% for variant in product.variants %}
+                    <option
+                      value="{{ variant.id }}"
+                      {% if variant == product.selected_or_first_available_variant %}
+                        selected
+                      {% endif %}
+                      {% unless variant.available %}
+                        disabled
+                      {% endunless %}
+                    >
+                      {{ variant.title }}
+                    </option>
+                  {% endfor %}
+                </select>
+              {% endif %}
+            </div>
+            {% comment %}
+              this one is blank div for design  end
+            {% endcomment %}
+
+            <div class="payment_method">
+              {{ form | payment_button }}
+            </div>
+          {% endform %}
+        </div>
+        {% comment %}
+          product badge area
+        {% endcomment %}
+        <div class="product_badge_area_productPage">
+          {% comment %}
+            in stock
+          {% endcomment %}
+          <div class="same">
+            {% if product.selected_or_first_available_variant.available
+              and product.selected_or_first_available_variant.inventory_quantity > 0
+            %}
+              <div class="stock_massage stock">
+                <svg
+                  x="0px"
+                  y="0px"
+                  width="31"
+                  height="18"
+                  viewBox="0 0 87.4 44.3"
+                  class="van-icon"
+                  aria-describedby="title"
+                  role="presentation"
+                >
+                          <title>Van</title>
+                          <g>
+                  	<path class="st0-van" d="M87.4,24.4c0-0.3,0-0.7-0.2-1C75.8,1.6,64.6,0,61.6,0c-0.1,0-0.1,0-0.2,0H46.2c0,0,0,0,0,0h-25
+                  		c-1,0-1.7,0.8-1.7,1.8c0,1,0.8,1.8,1.7,1.8h8.8v0h31.2c0.1,0,0.2,0,0.3,0C61.5,3.5,70,2.8,80,18l2.2,3.5c0.6,1,1.2,2.1,1.8,3.2
+                  		c0,0,0,0,0,0v7.8c0,1.2-1,2.2-2.2,2.2h-2.3c-0.8-3.4-3.9-6-7.5-6c-3.7,0-6.7,2.6-7.5,6H43.6c-0.8-3.4-3.9-6-7.5-6
+                  		c-3.7,0-6.7,2.6-7.5,6h-2.9c-1.2,0-2.2-1-2.2-2.2v-3h2.9c1,0,1.8-0.8,1.8-1.8c0-1-0.8-1.8-1.8-1.8H14.1c-1,0-1.7,0.8-1.7,1.8
+                  		c0,1,0.8,1.8,1.7,1.8h5.8v3c0,3.2,2.6,5.8,5.7,5.8h2.8c0.8,3.5,3.9,6,7.6,6c3.7,0,6.8-2.6,7.6-6h20.6c0.8,3.5,3.9,6,7.6,6
+                  		c3.7,0,6.8-2.6,7.6-6h2.3c3.2,0,5.8-2.6,5.8-5.8v-7.8C87.4,24.6,87.4,24.5,87.4,24.4z M36.1,40.8c-1.7,0-3.2-1-3.9-2.5
+                  		c-0.2-0.5-0.4-1.1-0.4-1.7c0-0.6,0.2-1.2,0.4-1.8c0.7-1.5,2.1-2.5,3.9-2.5s3.2,1,3.9,2.5c0.3,0.5,0.4,1.1,0.4,1.8
+                  		c0,0.6-0.1,1.2-0.4,1.7C39.3,39.8,37.8,40.8,36.1,40.8z M71.8,40.8c-1.7,0-3.2-1-3.9-2.5c-0.2-0.5-0.4-1.1-0.4-1.7
+                  		c0-0.6,0.2-1.2,0.4-1.8c0.7-1.5,2.1-2.5,3.9-2.5s3.2,1,3.9,2.5c0.3,0.5,0.4,1.1,0.4,1.8c0,0.6-0.1,1.2-0.4,1.7
+                  		C75.1,39.8,73.6,40.8,71.8,40.8z"></path>
+                  	<path class="st0-van" fill="#0b861c" d="M1.8,12.1H27c1,0,1.8-0.8,1.8-1.8S28,8.6,27,8.6H1.8c-1,0-1.8,0.8-1.8,1.8S0.8,12.1,1.8,12.1z"></path>
+                  	<path class="st0-van" fill="#0b861c" d="M5.7,18.8c0,1,0.8,1.8,1.7,1.8h19.3c1,0,1.8-0.8,1.8-1.8c0-1-0.8-1.8-1.8-1.8H7.4C6.4,17.1,5.7,17.8,5.7,18.8z
+                  		"></path>
+                  </g>
+                </svg>
+                <span> In stock </span>
+              </div>
+            {% else %}
+              <div class="stock_massage out_of_stock">
+                <svg
+                  x="0px"
+                  y="0px"
+                  width="31"
+                  height="18"
+                  viewBox="0 0 87.4 44.3"
+                  class="van-icon"
+                  aria-describedby="title"
+                  role="presentation"
+                >
+                          <title>Van</title>
+                          <g>
+                  	<path class="st0-van" d="M87.4,24.4c0-0.3,0-0.7-0.2-1C75.8,1.6,64.6,0,61.6,0c-0.1,0-0.1,0-0.2,0H46.2c0,0,0,0,0,0h-25
+                  		c-1,0-1.7,0.8-1.7,1.8c0,1,0.8,1.8,1.7,1.8h8.8v0h31.2c0.1,0,0.2,0,0.3,0C61.5,3.5,70,2.8,80,18l2.2,3.5c0.6,1,1.2,2.1,1.8,3.2
+                  		c0,0,0,0,0,0v7.8c0,1.2-1,2.2-2.2,2.2h-2.3c-0.8-3.4-3.9-6-7.5-6c-3.7,0-6.7,2.6-7.5,6H43.6c-0.8-3.4-3.9-6-7.5-6
+                  		c-3.7,0-6.7,2.6-7.5,6h-2.9c-1.2,0-2.2-1-2.2-2.2v-3h2.9c1,0,1.8-0.8,1.8-1.8c0-1-0.8-1.8-1.8-1.8H14.1c-1,0-1.7,0.8-1.7,1.8
+                  		c0,1,0.8,1.8,1.7,1.8h5.8v3c0,3.2,2.6,5.8,5.7,5.8h2.8c0.8,3.5,3.9,6,7.6,6c3.7,0,6.8-2.6,7.6-6h20.6c0.8,3.5,3.9,6,7.6,6
+                  		c3.7,0,6.8-2.6,7.6-6h2.3c3.2,0,5.8-2.6,5.8-5.8v-7.8C87.4,24.6,87.4,24.5,87.4,24.4z M36.1,40.8c-1.7,0-3.2-1-3.9-2.5
+                  		c-0.2-0.5-0.4-1.1-0.4-1.7c0-0.6,0.2-1.2,0.4-1.8c0.7-1.5,2.1-2.5,3.9-2.5s3.2,1,3.9,2.5c0.3,0.5,0.4,1.1,0.4,1.8
+                  		c0,0.6-0.1,1.2-0.4,1.7C39.3,39.8,37.8,40.8,36.1,40.8z M71.8,40.8c-1.7,0-3.2-1-3.9-2.5c-0.2-0.5-0.4-1.1-0.4-1.7
+                  		c0-0.6,0.2-1.2,0.4-1.8c0.7-1.5,2.1-2.5,3.9-2.5s3.2,1,3.9,2.5c0.3,0.5,0.4,1.1,0.4,1.8c0,0.6-0.1,1.2-0.4,1.7
+                  		C75.1,39.8,73.6,40.8,71.8,40.8z"></path>
+                  	<path class="st0-van" fill="#0b861c" d="M1.8,12.1H27c1,0,1.8-0.8,1.8-1.8S28,8.6,27,8.6H1.8c-1,0-1.8,0.8-1.8,1.8S0.8,12.1,1.8,12.1z"></path>
+                  	<path class="st0-van" fill="#0b861c" d="M5.7,18.8c0,1,0.8,1.8,1.7,1.8h19.3c1,0,1.8-0.8,1.8-1.8c0-1-0.8-1.8-1.8-1.8H7.4C6.4,17.1,5.7,17.8,5.7,18.8z
+                  		"></path>
+                  </g>
+                </svg>
+                <span> Out of stock </span>
+              </div>
+            {% endif %}
+          </div>
+          {% comment %}
+            world wide
+          {% endcomment %}
+          <div class="same world_delivary world_delivary_popup">
+            <svg
+              x="0px"
+              y="0px"
+              width="31"
+              height="26"
+              viewBox="0 0 450 559.4"
+              class="product-worldwide-delivery-icon"
+              aria-describedby="title"
+              role="presentation"
+            >
+                      <title>Worldwide Delivery</title>
+                      <style type="text/css">
+              	.product-globe-icon-0{fill-rule:evenodd;clip-rule:evenodd;fill:#0B861C;}
+              	.product-globe-icon-1{fill-rule:evenodd;clip-rule:evenodd;fill:none;stroke:#0B861C;stroke-width:42.9674;stroke-miterlimit:10;}
+              </style>
+              <g>
+              	<path class="product-globe-icon-0" d="M416.9,346.5c-41.9,41.8-97.5,64.9-156.7,64.9c-59.2,0-114.8-23-156.7-64.9c-86.4-86.4-86.4-227,0-313.4
+              		c7.6-7.6,7.6-19.8,0-27.4c-7.6-7.6-19.8-7.6-27.4,0c-101.5,101.5-101.5,266.7,0,368.2c44.6,44.6,102.5,70.7,164.7,75.3v71.5h-83
+              		c-10.7,0-19.4,8.7-19.4,19.4c0,10.7,8.7,19.4,19.4,19.4h204.7c10.7,0,19.4-8.7,19.4-19.4c0-10.7-8.7-19.4-19.4-19.4h-83v-71.5
+              		c62.2-4.6,120.1-30.7,164.7-75.3c7.6-7.6,7.6-19.8,0-27.4C436.7,338.9,424.4,338.9,416.9,346.5z"></path>
+              	<circle class="product-globe-icon-1" cx="265" cy="186.1" r="147"></circle>
+              	<g>
+              		<path class="product-globe-icon-0" d="M340.8,64.1c0.8,8.7-5.4,16.6-12.3,22c-6.9,5.4-15,9.4-20.8,16c-5.8,6.6-8.7,15.2-11.4,23.6
+              			c-3.1,9.8-6.1,19.9-5.6,30.2c0.6,10.3,5.5,20.9,14.6,25.6c3,1.5,6.3,2.4,8.9,4.5c4.6,3.7,6,10.4,10.5,14.2
+              			c5.7,4.9,14.6,3.6,21-0.3s11.3-9.8,17.2-14.4c12.9-10.1,30.8-13.4,46.4-8.5"></path>
+              	</g>
+              	<g>
+              		<path class="product-globe-icon-0" d="M331.9,326.5c-3.4-7.1-7-30.2-10.8-37.1c-3.2-5.9-7-12-13.1-14.8c-11.4-5.3-24.2,3.2-36.7,4.2
+              			c-9.8,0.8-19.9-3.5-26.2-11c-3.6-4.3-5.9-9.6-9.5-14c-3.5-4.4-8.9-8.1-14.4-7.2c-7.5,1.1-11.6,9.4-18.2,13.1
+              			c-5.2,2.9-11.6,2.8-17.2,4.9c-5.6,2.1-22.5,28.8-19.3,33.8"></path>
+              	</g>
+              	<g>
+              		<path class="product-globe-icon-0" d="M201.7,50.3c7.1,7.2,14.4,14.5,18.8,23.6s5.6,20.4,0.5,29.1c-8.1,13.8-28.8,17.3-34.3,32.2
+              			c-1.8,4.9-1.6,10.4-2.9,15.5c-3.1,12.9-15,22.3-27.7,26.2c-12.7,3.9-26.3,3.2-39.6,2.5"></path>
+              	</g>
+              </g>
+            </svg>
+            <span> Worldwide Delivery </span>
+          </div>
+
+          {% comment %}
+            World Delivary Only popup ok
+          {% endcomment %}
+
+          <div class="product_page_world_delivary_popup">
+            <div class="product_page_world_delivary_popup_inner">
+              <div class="product_page_world_delivary_popup_inner_header">
+                <h3>{{ section.settings.world_wide_delivary_heading }}</h3>
+                <span class="product_page_world_delivary_popup_close"
+                  >Close
+                  <img src="https://agrilineproducts.com/static/version1781174293/frontend/AgrilineProducts/default/en_GB/images/svg/close-icon-black.svg"
+                ></span>
+              </div>
+              <div class="product_page_world_delivary_popup_inner_content">
+                <p>
+                  {{ section.settings.world_wide_deliary_content }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {% comment %}
+            heart area
+          {% endcomment %}
+          <div class="same wisth_list">
+            <img
+              src="https://agrilineproducts.com/static/version1667859564/frontend/AgrilineProducts/default/en_GB/images/svg/heart.svg"
+              alt="wish lish"
+            >
+            <span> <a href="#"> Save </a> </span>
+          </div>
+        </div>
+
+        {% comment %}
+          contact us area
+        {% endcomment %}
+
+        <div class="product_page_contact_us_area ">
+          <svg
+            x="0px"
+            y="0px"
+            width="26"
+            height="28"
+            viewBox="0 0 35 36.5"
+            class="product-help-message-icon"
+            aria-describedby="title"
+            role="presentation"
+          >
+                    <title>Get Help Here</title>
+                    <style type="text/css">
+            	.product-help-icon0{fill:none;stroke:#FFFFFF;stroke-width:2;stroke-linejoin:round;stroke-miterlimit:10;}
+            	.product-help-icon1{fill:#FFFFFF;}
+            </style>
+            <path class="product-help-icon0" d="M5,1h25c2.2,0,4,1.8,4,4v19c0,2.2-1.8,4-4,4H15.7l-7,7.2C8.1,35.9,7,35.4,7,34.5V28H5c-2.2,0-4-1.8-4-4V5
+            	C1,2.8,2.8,1,5,1z"></path>
+            <circle class="product-help-icon1" cx="10.5" cy="14.3" r="1.7"></circle>
+            <circle class="product-help-icon1" cx="17.5" cy="14.3" r="1.7"></circle>
+            <circle class="product-help-icon1" cx="24.5" cy="14.3" r="1.7"></circle>
+          </svg>
+
+          <a class="product-help-message-text" href="{{ section.settings.contact_page_url }}" target="_blank"
+            >Need some help? Click here to contact us</a
+          >
+        </div>
+
+        {% comment %}
+          product addons ------- upsell / cross sell product
+        {% endcomment %}
+
+        {% assign product_addons = product.metafields.custom.product_addons.value %}
+        {% if product_addons != blank %}
+          <div class="product_page_product_addons_upsell_cross_sell">
+            {% comment %}
+              addons Heading
+            {% endcomment %}
+
+            <h3 id="agrilineReqsContainer" class="agriline-related-title agriline-recommendations-expand-button">
+              Related Items<span class="agriline-bubble">({{ product_addons.size }})</span>
+            </h3>
+
+            {% comment %}
+              addons products
+            {% endcomment %}
+
+            <div class="Product_page_addons_parentDiv">
+              <ul>
+                {% for single_product in product_addons %}
+                  <li class="recommended-item">
+                    <div>
+                      <a href="{{ single_product.url }}">
+                        <img src="{{ single_product.featured_image | image_url }}">
+                      </a>
+                    </div>
+                    <a href="{{single_product.url }}" class="title"> {{ single_product.title }} </a>
+                    <a href="{{single_product.url }}" class="price">
+                      <span> {{ single_product.price | money }}</span> <br>
+                      <span> EXC VAT</span></a
+                    >
+                    {% form 'product', single_product %}
+                      <input type="hidden" name="id" value="{{single_product.selected_or_first_available_variant.id }}">
+                      <input type="number" name="quantity" value="1" min="1">
+                      <button type="submit" name="add">ADD</button>
+                    {% endform %}
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% comment %}
+              updown button
+            {% endcomment %}
+            <div class="product_page_addons_product_updown_button_area">
+              <span class="see_all_related_addons"> See All Related ({{ product_addons.size }}) </span>
+
+              <span class="hide_realted_items">Hide Related Items </span>
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="26"
+                height="26"
+                fill="currentColor"
+                class="bi bi-chevron-double-up"
+                viewBox="0 0 16 16"
+              >
+                <path fill-rule="evenodd" d="M7.646 2.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 3.707 2.354 9.354a.5.5 0 1 1-.708-.708z"/>
+                <path fill-rule="evenodd" d="M7.646 6.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 7.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/>
+              </svg>
+
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="26"
+                height="26"
+                fill="currentColor"
+                class="bi bi-chevron-double-down"
+                viewBox="0 0 16 16"
+              >
+                <path fill-rule="evenodd" d="M1.646 6.646a.5.5 0 0 1 .708 0L8 12.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+                <path fill-rule="evenodd" d="M1.646 2.646a.5.5 0 0 1 .708 0L8 8.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+              </svg>
+            </div>
+          </div>
+        {% endif %}
+
+        {% comment %}
+          mobile acccordion
+        {% endcomment %}
+        {% assign product_info_before_delivary_accordion = product.metafields.custom.before_delivary_accordion_content %}
+
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'accordion' %}
+              <div class="Product_page_delivary_accordion mobile">
+                {% if product_info_before_delivary_accordion != blank %}
+                  <div class="accordion_header_content">
+                    {{ product_info_before_delivary_accordion | metafield_tag }}
+                  </div>
+                {% endif %}
+
+                <accordion-item>
+                  <button class="accordion-header" slot="header">
+                    <span class="heading"> {{ block.settings.accordion_header_title }}</span>
+                    <span class="accordion-icon"></span>
+                  </button>
+                  <div class="accordion-content" slot="content">
+                    <div>{{ block.settings.accordion_content }}</div>
+                  </div>
+                </accordion-item>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+
+      {% comment %} content area end  {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Product Page",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "main_product_page_section_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "contact_page_url",
+      "label": "Contact Page Url"
+    },
+    {
+      "type": "text",
+      "id": "world_wide_delivary_heading",
+      "label": "Delivary Popup Heading ( worldwide )"
+    },
+    {
+      "type": "text",
+      "id": "world_wide_deliary_content",
+      "label": "Delivary Popup Content ( worldwide)"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Accordion",
+      "type": "accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "accordion_header_title",
+          "label": "Accordion Header Title"
+        },
+        {
+          "type": "richtext",
+          "id": "accordion_content",
+          "label": "Accordion Content"
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Main Product Page "
+    }
+  ]
+}
+{% endschema %}

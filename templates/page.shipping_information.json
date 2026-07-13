@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "shipping_information_section": {
+      "type": "shipping_information_section",
+      "blocks": {
+        "side_bar_menu_ytP8HP": {
+          "type": "side_bar_menu",
+          "settings": {
+            "select_sidebar_links": "agriline"
+          }
+        },
+        "side_bar_menu_j6hEPx": {
+          "type": "side_bar_menu",
+          "settings": {
+            "select_sidebar_links": "customers"
+          }
+        },
+        "shipping_topic_Mmk94X": {
+          "type": "shipping_topic",
+          "settings": {
+            "heading": "FREE SHIPPING*",
+            "shipping_content": "<ul><li>To UK Mainland, Scottish Highlands & Scottish Islands.**</li></ul>"
+          }
+        },
+        "shipping_topic_CTzWLG": {
+          "type": "shipping_topic",
+          "settings": {
+            "heading": "DISCOUNTED SHIPPING",
+            "shipping_content": "<ul><li>Northern Ireland, Republic of Ireland, Isle of Man & Channel Islands.</li></ul>"
+          }
+        },
+        "shipping_topic_H4hQL8": {
+          "type": "shipping_topic",
+          "settings": {
+            "heading": "Shipping to Europe",
+            "shipping_content": "<ul><li>Non-pallet orders shipped with DHL. Where available, at checkout you will be offered the choice between an economy and an express service.</li><li>Pallet orders are shipped by carrier nominated by Agriline Products LTD.</li><li>Shipping costs are calculated based on the delivery location as well as the size and weight of the shipment.</li><li>A surcharge may apply to each extra-large item added to shopping card (dependent on carrier and said carriers classifications).</li><li>A surcharge may apply for each order including items classed as dangerous goods (dependent on carrier said carriers classifications).</li><li>It is not possible to ship items classed as dangerous goods by air (express service).</li><li>Based on your destination, if the total weight of your order exceeds a certain level it may be cheaper to ship your order on a pallet.</li><li>In this instance, you will be offered this option at the checkout.</li></ul>"
+          }
+        },
+        "shipping_topic_efqFg6": {
+          "type": "shipping_topic",
+          "settings": {
+            "heading": "REST OF THE WORLD",
+            "shipping_content": "<ul><li>Non-pallet orders shipped on a DHL express service.</li><li>Pallet orders shipped with Europa Worldwide Group.</li><li>Shipping costs are calculated based on the delivery location as well as the weight of the shipment. </li><li>£10.00 surcharge may apply to each extra large item added to shopping cart (DHL).</li><li>It is not possible to ship items classed as dangerous goods. </li></ul>"
+          }
+        },
+        "shipping_topic_33XH3K": {
+          "type": "shipping_topic",
+          "settings": {
+            "heading": "PALLET SHIPMENTS",
+            "shipping_content": "<p>Costs for pallet shipments outside of the UK are calculated based on the delivery location as well as the size and weight of the shipment.</p><p>Our website will calculate the shipping cost of a pallet to a number of common European countries.</p><p>These prices will be displayed at the checkout.</p><p>Pallet costs to other destinations will be quoted after checkout is completed. Our sales team will be in contact to advise.</p><p>For further information on estimates prior to website checkout please contact our sales team.</p>"
+          }
+        },
+        "shipping_topic_tcebRt": {
+          "type": "shipping_topic",
+          "settings": {
+            "heading": "TERMS & CONDITIONS APPLY",
+            "shipping_content": "<p>* Orders over £150.</p><p>** Areas considered to be UK Mainland, Scottish Highlands, Scottish Islands are at the discretion of Agriline Products Ltd.</p><p>Offers where an order value is mentioned must be of a value greater than value the stated (excluding VAT) before offer applies.</p><p>Offer applies to orders of classified by Agriline Products Ltd as small groups, general and as classified by carriers as dangerous goods* only (*dangerous goods excluded from offer shipping to Ireland, Isle of Man, and Channel Islands).</p><p>Excludes items classified by carriers as overweight, oversized and pallet.</p><p> </p><p>Agriline Products Ltd reserve the right to alter or revoke any offer without prior notification.</p>",
+            "image": "shopify://shop_images/vans_1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "side_bar_menu_ytP8HP",
+        "side_bar_menu_j6hEPx",
+        "shipping_topic_Mmk94X",
+        "shipping_topic_CTzWLG",
+        "shipping_topic_H4hQL8",
+        "shipping_topic_efqFg6",
+        "shipping_topic_33XH3K",
+        "shipping_topic_tcebRt"
+      ],
+      "settings": {
+        "contact_page_section_width": false,
+        "page_heading": "Shipping Information"
+      }
+    }
+  },
+  "order": [
+    "shipping_information_section"
+  ]
+}

@@ -1,0 +1,43 @@
+<section id="section-{{ section.id }}" class="url_traker_section ">
+  <div class="url_traker_section__inner {% if section.settings.url_traker_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="url_traker_section__content ">
+      {% comment %} content area {% endcomment %}
+
+      <url-tracker 
+        data-current-title="{% if template contains 'index' %}Home{% elsif template contains 'collection' %}{{ collection.title }}{% elsif template contains 'product' %}{{ product.title }}{% else %}{{ page_title }}{% endif %}"
+        data-current-url="{{ request.path }}"
+        data-is-home="{% if template contains 'index' %}true{% else %}false{% endif %}">
+        
+        <nav class="breadcrumb-tracker" aria-label="breadcrumb">
+          <div class="breadcrumb-tracker__links" data-tracker-render>
+            <a href="{{ routes.root_url }}">Home</a>
+          </div>
+        </nav>
+      </url-tracker>
+
+      {% comment %} content area {% endcomment %}
+    </div>
+  </div>
+</section>
+
+
+
+{% schema %}
+{
+  "name": "Url Traker",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "url_traker_width",
+      "label": "Device Width ",
+      "default": false
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Url Traker"
+    }
+  ]
+}
+{% endschema %}

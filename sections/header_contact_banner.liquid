@@ -1,11 +1,11 @@
 <section id="section-{{ section.id }}" class="header_contact_banner ">
-  <header-slider
+  <header-content
     class="custom-header-slider-wrapper"
     data-desktop-slides="2"
     data-mobile-slides="1"
     data-navigation="true"
     data-autoplay="true"
-    data-autoplay-delay="4000"
+    data-autoplay-delay="3000"
   >
     <div class="header_contact_banner__inner swiper {% if section.settings.header_contact_banner_width == true %} page-width {% else %} device-width {% endif %}">
       <div class="header_contact_banner__content swiper-wrapper">
@@ -45,7 +45,7 @@
           <span>{{ section.settings.gmail }}</span>
         </div>
       </div>
-      <div class="swipercustom-button-prev">
+      <div class="swipercustom-C-button-prev">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -57,7 +57,7 @@
           <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
         </svg>
       </div>
-      <div class="swipercustom-button-next">
+      <div class="swipercustom-C-button-next">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -70,7 +70,7 @@
         </svg>
       </div>
     </div>
-  </header-slider>
+  </header-content>
 </section>
 
 {% schema %}

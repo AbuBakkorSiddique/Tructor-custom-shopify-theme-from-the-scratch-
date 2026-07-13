@@ -1,0 +1,37 @@
+<div class="collections_main_one_section__content_main">
+  {% comment %} collection header area  {% endcomment %}
+  <div class="collection_header_area">
+    <span> {{ collection_title }} </span>
+  </div>
+  {% comment %}
+    collection
+  {% endcomment %}
+
+  <div class="main_collection_one_area">
+    <div class="main_collection_one_area_child">
+      {% for collection in collections  %}
+        {% if collection.metafields.custom.collection_type.value contains 'accessories' %}
+          <div class="single_column">
+            <a href="{{ collection.url }}">
+              {% if collection.featured_image != blank %}
+                {{
+                  collection.featured_image
+                  | image_url: width: 170
+                  | image_tag: loading: 'lazy', alt: collection.title, widths: '170, 340'
+                }}
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+
+              <span> {{ collection.title }} </span>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% comment %}
+    blank  space area
+  {% endcomment %}
+  <div class="collection_main_one_blankspace"></div>
+</div>

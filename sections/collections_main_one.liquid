@@ -1,0 +1,38 @@
+<section id="section-{{ section.id }}" class="collections_main_one_section ">
+  <div class="collections_main_one_section__inner  {% if section.settings.collections_main_one_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="collections_main_one_section__content ">
+      {% comment %} content area {% endcomment %}
+     
+      {% render 'collection_main_one', collections:collections,collection_title:section.settings.text %}
+   
+      {% comment %} content area {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Main(one)",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "collections_main_one_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+    "type": "text",
+    "id": "text",
+    "label": "Header",
+    "default":"Accessories"
+    
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Collection Main(one)"
+    }
+  ]
+}
+{% endschema %}

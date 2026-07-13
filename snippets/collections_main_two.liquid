@@ -1,0 +1,92 @@
+<div class="collections_main_one_section__content_main">
+  {% comment %} collection header area  {% endcomment %}
+  <div class="collection_header_area collection_header_area_two">
+    <span> {{ collection.title }} </span>
+
+    <p>{{ collection_header_content }}</p>
+
+    <div class="collection_page_Search_Bar_for_Searching_collection">
+      <form action="{{ routes.search_url }}" method="get" id="Collection_section_search-form">
+        <input
+          type="search"
+          name="q"
+          id="Collection_section_search_form"
+          placeholder="Select Make & Model "
+          autocomplete="off"
+        >
+      </form>
+
+      <div class="collection_main_two_secondDIv_Search_Result_showing">
+        <ul id="collection_main_two_search-results-list">
+          <li>
+            <a href="#"> helllllllllllll </a>
+          </li>
+          <li>
+            <a href="#"> helllllllllllll </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% comment %}
+    collection
+  {% endcomment %}
+  {% if child_collection != blank %}
+    <div class="main_collection_one_area">
+      <div class="main_collection_one_area_child">
+        {% for single_item in child_collection %}
+          <div class="single_column">
+            <a href="{{ single_item.url }}">
+              {% if single_item.featured_image != blank %}
+                {{
+                  single_item.featured_image
+                  | image_url: width: 170
+                  | image_tag: loading: 'lazy', alt: single_item.title, widths: '170, 340'
+                }}
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+
+              <span> {{ single_item.title }} </span>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% comment %}   if collection hase product {% endcomment %}
+
+  {% if collection.products.size > 0 %}
+    <div class="product_grid_under_collection">
+      <div class="produt_grid_heading"></div>
+
+      <div class="product_grid_under_collection_main">
+        {% for product in collection.products %}
+          {% render 'product_cart_design', product: product %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if child_collection == blank and collection.products_count == 0 %}
+    <p
+      class="no-data-message"
+      style="text-align:center;margin:15px ; font-size:16px;font-family:'Poppins',sans-serif;line-height:22px;font-style:italic;font-weight:400;"
+    >
+      Sorry, no sub-categories or products found.
+    </p>
+  {% endif %}
+
+  {% comment %}
+    blank  space area
+  {% endcomment %}
+  {% if collection.metafields.custom.collection_footer_content.value != blank %}
+    <div class="Collection_footer_content_Main_DIV">
+      {{ collection.metafields.custom.collection_footer_content | metafield_tag }}
+    </div>
+
+  {% else %}
+    <div class="collection_main_one_blankspace"></div>
+  {% endif %}
+</div>

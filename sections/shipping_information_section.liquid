@@ -1,0 +1,155 @@
+
+<section id="section-{{ section.id }}" class="about_page_section_section ">
+  <div class="about_page_section__inner  {% if section.settings.about_page_section_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="about_page_section__content about_page_section__content-{{ section.id }}">
+      {% comment %} content area start  {% endcomment %}
+
+      {% comment %}
+        header area
+      {% endcomment %}
+      <div class="contact_page_section__content_Header_Area">
+        <h1>{{ section.settings.page_heading }}</h1>
+      </div>
+
+      {% comment %}
+        Main contact page area
+      {% endcomment %}
+
+      <div class="page_main_content_area_Container page_main_content_area_Container_about_page">
+        {% comment %}
+          side bar area
+        {% endcomment %}
+        <div class="page_main_content_area_SideBar_Area">
+          <div class="only_mobile_button">
+            <span> Menu </span>
+            <img src="https://agrilineproducts.com/static/version1781174293/frontend/AgrilineProducts/default/en_GB/images/svg/expand.svg">
+          </div>
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'side_bar_menu' %}
+                <div class="menu">
+                  {% assign selected_links = block.settings.select_sidebar_links %}
+                  <h3>{{ selected_links.title }}</h3>
+
+                  <ul>
+                    {% for link in selected_links.links %}
+                      <li>
+                        <a href="{{ link.url }}">
+                          {{ link.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+
+        {% comment %}
+          main content area
+        {% endcomment %}
+        <div class="page_main_content_area_MainContent_area">
+          <div class="contact_page_store_information shipping_page_infromation">
+
+            {%for block in section.blocks  %}
+
+            {% case  block.type %}
+
+            {%  when 'shipping_topic' %}
+               <div class="shipping_content_box">
+                
+                <h2 class="title"> {{  block.settings.heading }} </h2>
+                <div class="description">  {{ block.settings.shipping_content }} </div>
+                {% if block.settings.image != blank  %}
+                <div class="image">  {{ block.settings.image | image_url:width:1200 | image_tag: preload: true, loading: 'lazy', class: 'banner-img' }} </div>
+                {%endif  %}
+                
+                
+                </div>
+
+
+            {% endcase  %}
+
+            {%endfor  %}
+            
+
+          </div>
+        </div>
+      </div>
+
+      {% comment %} content area end   {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shipping Information",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "contact_page_section_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Page Related Content"
+    },
+    {
+      "type": "text",
+      "id": "page_heading",
+      "label": "Page Heading"
+    },
+
+
+  ],
+  "blocks": [
+    {
+      "name": "Side Bar Menu",
+      "type": "side_bar_menu",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "select_sidebar_links",
+          "label": "Select Sidebar Links"
+        }
+      ]
+    },
+    {
+    "name":"Shipping Topic",
+    "type":"shipping_topic",
+    "settings": [
+        {
+        
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+        
+        },
+        {
+        
+        "type": "richtext",
+         "id": "shipping_content",
+         "label": "Shipping Content"
+        
+        },
+        {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image Banner"
+        
+        }
+    ]
+    
+    
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Shipping Information"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,307 @@
+<section id="section-{{ section.id }}" class="trade_account_section ">
+  <div class="trade_account_section__inner  {% if section.settings.trade_account_section_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="trade_account_section__content trade_account_section__content-{{ section.id }}">
+      {% comment %} content area start  {% endcomment %}
+      <div class="trade_and_customer_account_create_Container">
+        {% comment %}
+          Header Area
+        {% endcomment %}
+        <div class="headear_area">
+          <h1>{{ section.settings.page_heading }}</h1>
+
+          <a href="{{ routes.account_login_url }}"> {{ section.settings.trader_account_button_label }} </a>
+        </div>
+
+        {% comment %}
+          main form area
+        {% endcomment %}
+
+        <div class="main_form_area">
+
+          {% comment %}
+            form previous some content 
+          {% endcomment %}
+
+          <div class="form_previous_content">
+            {%  if  section.settings.form_previous_heading != blank %}
+            <span class="form-previous-heading_span"> {{ section.settings.form_previous_heading }} </span>
+            {% endif %}
+            {% if section.settings.form_previous_subHeading != blank %}
+            <p class="form-previous-heading_content"> {{ section.settings.form_previous_subHeading }} </p>
+            {% endif %}
+            {% if section.blocks.size > 0 %}
+            <ul>
+              {% for  block in section.blocks %}
+
+                {% case  block.type %} 
+              {% when 'form_previous_key_point' %}
+              <li>
+              <img src="https://agrilineproducts.com/static/version1781174293/frontend/AgrilineProducts/default/en_GB/images/svg/tick.svg" alt="" class="image">  
+              <p> {{ block.settings.text }} </p>
+              </li>
+
+            {% endcase %}
+            {% endfor %}
+              </ul>
+            {%  endif %}
+
+
+           </div>
+
+
+          {%  comment %}
+            form 
+          {% endcomment %}
+          <div class="customer-register-form">
+       
+
+             {%- form  'create_customer', id: 'create_customer' -%}
+              <input type="hidden" name="form_type" value="create_customer">
+              <input type="hidden" name="utf8" value="✓">
+ 
+  <input type="hidden" name="authenticity_token" value="{{ form.authenticity_token }}">
+
+  {% comment %} <input type="hidden" name="return_to" value="/pages/contact?view=trade_account&customer_posted=true"> {% endcomment %}
+
+              <!-- Automatically Add Tags -->
+              <input type="hidden" name="customer[tags]" value="trade_account">
+
+              <!-- Error Messages -->
+              {%- if form.errors -%}
+                <div class="form-errors" style="color: red; margin-bottom: 15px;">
+                  {{ form.errors | default_errors }}
+                </div>
+              {%- endif -%}
+
+
+                            <h3> {{ section.settings.company_info }}</h3>
+
+              <!-- Company Name -->
+              <div class="form-group">
+                <label for="CompanyName">Company Name</label>
+                <input type="text" name="customer[note][Company Name]" id="CompanyName">
+              </div>
+
+              <!-- Company Email -->
+              <div class="form-group">
+                <label for="CompanyEmail">Company Email</label>
+                <input type="email" name="customer[note][Company Email]" id="CompanyEmail">
+              </div>
+
+              <!-- VAT/TAX ID -->
+              <div class="form-group">
+                <label for="VatTaxId">VAT/TAX ID</label>
+                <input type="text" name="customer[note][VAT-TAX ID]" id="VatTaxId">
+              </div>
+
+              <!-- EORI Number -->
+              <div class="form-group">
+                <label for="EoriNumber">EORI Number</label>
+                <input type="text" name="customer[note][EORI Number]" id="EoriNumber">
+              </div>
+
+
+
+
+              
+
+              <h3> {{ section.settings.company_address }}</h3>
+
+              <!-- Street Address -->
+              <div class="form-group">
+                <label for="StreetAddress">Street Address</label>
+                <input type="text" name="customer[note][Street Address]" id="StreetAddress">
+              </div>
+
+              <!-- City -->
+              <div class="form-group">
+                <label for="City">City</label>
+                <input type="text" name="customer[note][City]" id="City">
+              </div>
+
+              <!-- Country Selector -->
+              <div class="form-group">
+                <label for="Country">Country</label>
+                <select name="customer[note][Country]" id="Country">
+           
+                  <option value="United Kingdom" selected>United Kingdom</option>
+                  <option value="United States">United States</option>
+                  <option value="Canada">Canada</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Germany">Germany</option>
+                  <option value="Bangladesh">Bangladesh</option>
+                </select>
+              </div>
+
+              <!-- Postal Code -->
+              <div class="form-group">
+                <label for="PostalCode">Postal  Code</label>
+                <input type="text" name="customer[note][Postal Code]" id="PostalCode">
+              </div>
+
+                            <!-- Phone -->
+              <div class="form-group">
+                <label for="Phone">Phone Number</label>
+                <input type="tel" name="customer[phone]" id="Phone">
+              </div>
+
+
+
+              <h3> {{ section.settings.company_contact }}</h3>
+
+
+                            <!-- Job Title -->
+              <div class="form-group">
+                <label for="JobTitle">Job Title</label>
+                <input type="text" name="customer[note][Job Title]" id="JobTitle">
+              </div>
+
+              <!-- Account Email -->
+              <div class="form-group">
+                <label for="Email">Email </label>
+                <input type="email" name="customer[email]" id="Email" required>
+              </div>
+
+                            <!-- Password -->
+              <div class="form-group">
+                <label for="CreatePassword">Password </label>
+                <input type="password" name="customer[password]" id="CreatePassword" required>
+              </div>
+
+              <!-- First Name -->
+              <div class="form-group">
+                <label for="FirstName">First Name </label>
+                <input type="text" name="customer[first_name]" id="FirstName" required>
+              </div>
+
+              <!-- Last Name -->
+              <div class="form-group">
+                <label for="LastName">Last Name </label>
+                <input type="text" name="customer[last_name]" id="LastName" required>
+              </div>
+
+
+
+
+
+
+
+
+
+
+              <!-- Submit Button -->
+              <div style="margin-top: 20px;">
+                <button type="submit" class="btn btn-primary">{{ section.settings.button_label }}</button>
+              </div>
+
+              <div class="small_massage_under_button">
+
+                <img src="https://agrilineproducts.com/static/version1781174293/frontend/AgrilineProducts/default/en_GB/images/svg/secure-online-icon.svg" alt="" class="image">
+                <p>{{ section.settings.text_after_button }}</p>
+
+              </div>
+            {% endform %}
+          </div>
+        </div>
+      </div>
+
+      {% comment %} content area end  {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trade Acccount",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "trade_account_section_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Page Related Content"
+    },
+    {
+      "type": "text",
+      "id": "page_heading",
+      "label": "Page Heading"
+    },
+    {
+      "type": "text",
+      "id": "trader_account_button_label",
+      "label": "Trade Account Button Label"
+    },
+    {
+       "type":"text",
+       "id": "form_previous_heading",
+       "label": "Form Previous Heading"
+    
+    },
+    {
+     "type": "text",
+     "id": "form_previous_subHeading",
+     "label": "Form Previous Sub Heading"
+    
+    },
+    {
+    "type": "text",
+    "id": "company_info",
+    "label": "Company Info"
+    
+    },
+    {
+    "type":"text",
+    "id": "company_address",
+    "label": "Company Address"
+    
+    },
+    {
+    "type": "text",
+    "id": "company_contact",
+    "label": "Company Contact"
+    
+    },
+    {
+    "type": "text",
+     "id": "button_label",
+     "label": "Button Label"
+    
+    },
+    {
+    "type": "text",
+     "id": "text_after_button",
+     "label": "Message After Button"
+    
+    }
+  ],
+  "blocks": [
+  
+    {
+    "name":"Key Point",
+    "type": "form_previous_key_point",
+    "settings": [
+      {
+      
+      "type": "text",
+      "id": "text",
+      "label": "Key Point"
+      
+      }
+    ]
+    
+    
+    }
+
+
+  ],
+
+  "presets": [
+    {
+      "name": "Trade Acccount"
+    }
+  ]
+}
+{% endschema %}

@@ -1,11 +1,26 @@
+{% comment %}
+  <style>
+  #shopify-section-sections--30523824374092__nav_section {
+      position: -webkit-sticky ;
+      position: sticky ;
+      top: 0 ;
+      z-index:9;
+      display: block ;
+  }
+
+  </style>
+{% endcomment %}
+
 <section id="section-{{ section.id }}" class="nav_section ">
   <div class="nav_section__inner  {%  if  section.settings.nav_section_width == true  %} page-width {% else %}  device-width {% endif %}">
     <div class="nav_section__content">
       {% comment %}   nav menus ( parent menu )  {% endcomment %}
-      <div>
-        <div>
+      <div class="nav_section_firstDIV">
+        {% assign accessories_menu = section.settings.accessories %}
+        {% assign tractor_parts_menu = section.settings.tractor_Parts %}
+        <div class="heading_collapse_first">
           <span class="Heading_Nav">
-            Tractor Parts
+            {{ accessories_menu.title }}
 
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -20,9 +35,9 @@
           </span>
         </div>
 
-        <div>
+        <div class="heading_collapse_second">
           <span class="Heading_Nav">
-            Tractor Parts
+            {{ tractor_parts_menu.title }}
 
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -35,36 +50,83 @@
               <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
             </svg>
           </span>
+        </div>
+
+        {% comment %}--------------------------- Menus -------------------------{% endcomment %}
+        <div class="nav_section_firstDIV_menu_Container">
+          <ul class="accessories_menu same_Design">
+            {% for link in accessories_menu.links %}
+              <li>
+                <a href="{{ link.url }}">
+                  {{ link.title }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <ul class="tractor_parts_menu same_Design">
+            {% for link in tractor_parts_menu.links %}
+              <li>
+                <a href="{{ link.url }}">
+                  {{ link.title }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <a href="{{ section.settings.accessories_see_All_Link }}" class="accessories_ALL_BUTTON"> SEE ALL</a>
+          <a href="{{section.settings.tractor_parts_see_All_Link }}" class="tractor_parts_ALL_BUTTON"> SEE ALL </a>
         </div>
       </div>
       {% comment %}   nav menus  search bar   {% endcomment %}
 
       <div class="nav_section_secondDIv">
-{% comment  %} div one   ----{% endcomment  %}
-       <div>
-        
-        <span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        {% comment %} div one   ----{% endcomment %}
+        <div class="first_div">
+          <span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ffffff"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="3" y1="9" x2="7" y2="9" stroke-width="1.8" />
+              <line x1="2" y1="12" x2="8" y2="12" />
+              <line x1="4" y1="15" x2="7" y2="15" stroke-width="1.8" />
 
-  <line x1="3" y1="9" x2="7" y2="9" stroke-width="1.8" />
-  <line x1="2" y1="12" x2="8" y2="12" />
-  <line x1="4" y1="15" x2="7" y2="15" stroke-width="1.8" />
-  
-  <!-- ম্যাগনিফাইং গ্লাসের গোল বৃত্ত -->
-  <circle cx="14" cy="11" r="5" />
-  
-  <!-- ম্যাগনিফাইং গ্লাসের হ্যান্ডেল -->
-  <line x1="10.5" y1="14.5" x2="7" y2="18" />
-</svg>
- Make/Model  </span>
 
-         
-       </div>
-{% comment  %} div two  ----{% endcomment  %}
-       <div>
-        <input type="search" placeholder="Search for parts by make, model, or part number" />
+              <circle cx="14" cy="11" r="5" />
 
+
+              <line x1="10.5" y1="14.5" x2="7" y2="18" />
+            </svg>
+            Make/Model
+          </span>
+        </div>
+        {% comment %} div two  ----{% endcomment %}
+        <div class="second_div">
+          <form action="{{ routes.search_url }}" method="get" id="Nav_section-search-form">
+            <input
+              type="search"
+              name="q"
+              id="Nav_seciton_search_form"
+              placeholder="Select Make & Model "
+              autocomplete="off"
+            >
+            <input type="hidden" name="type" value="product">
+          </form>
         </div>
 
+        {% comment %}---------------------------------{% endcomment %}
+
+        <div class="nav_section_secondDIv_Search_Result_showing">
+          <ul id="search-results-list"></ul>
+        </div>
       </div>
     </div>
   </div>
@@ -79,6 +141,26 @@
       "id": "nav_section_width",
       "label": "Device Width ",
       "default": false
+    },
+    {
+      "type": "link_list",
+      "id": "accessories",
+      "label": "Accessories Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "tractor_Parts",
+      "label": "Tractor Parts"
+    },
+    {
+      "type": "url",
+      "id": "accessories_see_All_Link",
+      "label": "Accessories See All Link"
+    },
+    {
+      "type": "url",
+      "id": "tractor_parts_see_All_Link",
+      "label": "Tractor Parts See All Link"
     }
   ],
   "presets": [

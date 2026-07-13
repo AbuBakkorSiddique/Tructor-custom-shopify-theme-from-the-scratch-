@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "trade_account_section": {
+      "type": "trade_account_section",
+      "blocks": {
+        "form_previous_key_point_AG3wr6": {
+          "type": "form_previous_key_point",
+          "settings": {
+            "text": "Company user management"
+          }
+        },
+        "form_previous_key_point_iJaDQV": {
+          "type": "form_previous_key_point",
+          "settings": {
+            "text": "Competitive trade prices"
+          }
+        },
+        "form_previous_key_point_KtJMrY": {
+          "type": "form_previous_key_point",
+          "settings": {
+            "text": "Quick ordering"
+          }
+        },
+        "form_previous_key_point_R7drcA": {
+          "type": "form_previous_key_point",
+          "settings": {
+            "text": "Personal account manager"
+          }
+        },
+        "form_previous_key_point_GEb6fQ": {
+          "type": "form_previous_key_point",
+          "settings": {
+            "text": "Pay on account"
+          }
+        }
+      },
+      "block_order": [
+        "form_previous_key_point_AG3wr6",
+        "form_previous_key_point_iJaDQV",
+        "form_previous_key_point_KtJMrY",
+        "form_previous_key_point_R7drcA",
+        "form_previous_key_point_GEb6fQ"
+      ],
+      "settings": {
+        "trade_account_section_width": false,
+        "page_heading": "Trade Account",
+        "trader_account_button_label": "Login to my trade account",
+        "form_previous_heading": "Apply for your trade account today",
+        "form_previous_subHeading": "Available to tractor dealerships, agricultural engineers and parts resellers, sign up for an Agriline Trade membership today and we'll be in touch within 24 hours to complete your application so you can start enjoying our wide range of benefits!",
+        "company_info": "Company Information",
+        "company_address": "Company Address",
+        "company_contact": "Company Contact",
+        "button_label": "Apply for a trade account",
+        "text_after_button": "This page is secure & your personal details are safe"
+      }
+    }
+  },
+  "order": [
+    "trade_account_section"
+  ]
+}

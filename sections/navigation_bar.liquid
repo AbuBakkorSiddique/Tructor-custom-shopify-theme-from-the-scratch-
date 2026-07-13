@@ -1,8 +1,665 @@
+{% style %}
+     .navigation_bar__content .dextop_menuBar .left .custom-brand-image-class {
+       width:{{  section.settings.brand_image_width }}px;
+       height:auto;
+       display:block;
+       object-fit:contain;
+
+     }
+
+
+     @media screen and (max-width:1280px) {
+
+  .navigation_bar__content .dextop_menuBar .left .custom-brand-image-class{
+    width:120px;
+  }
+     }
+{% endstyle %}
+
 <section id="section-{{ section.id }}" class="navigation_bar ">
   <div class="navigation_bar__inner  {%  if  section.settings.navigation_bar_width == true  %} page-width {% else %}  device-width {% endif %}">
     <div class="navigation_bar__content">
+      {% comment %} Navigation Bar content area start {% endcomment %}
+      {% comment %}
+        dextop menu bar
+      {% endcomment %}
+      <div class="dextop_menuBar">
+        <div class="left">
+          {% comment %}
+            brand logo
+          {% endcomment %}
 
-        
+          <div class="left_side_toggle_and_brand_image">
+            <svg
+              x="0px"
+              y="0px"
+              width="30"
+              height="30"
+              viewBox="0 0 135.7 119"
+              class="menu-open mobile_menu_three_Dot"
+              aria-describedby="title"
+              role="presentation"
+            >
+                      <title>Open Shop Categories</title>
+                      <style type="text/css">
+              	.menu-open-st0{fill:none;stroke:#3C3C3B;stroke-width:9;stroke-linecap:round;stroke-miterlimit:10;}
+              </style>
+              <g>
+              	<line class="menu-open-st0" x1="4.5" y1="4.5" x2="131.2" y2="4.5"></line>
+              	<line class="menu-open-st0" x1="4.5" y1="59.5" x2="131.2" y2="59.5"></line>
+              	<line class="menu-open-st0" x1="4.5" y1="114.5" x2="131.2" y2="114.5"></line>
+              </g>
+            </svg>
+            <a href="{{ shop.url }}">
+              {% if section.settings.brand_image != blank %}
+                {{
+                  section.settings.brand_image
+                  | image_url: width: section.settings.brand_image_width
+                  | image_tag: alt: section.settings.brand_image.alt, loading: 'lazy', class: 'custom-brand-image-class'
+                }}
+
+              {% else %}
+                <h2>{{ shop.name }}</h2>
+              {% endif %}
+            </a>
+          </div>
+          {% comment %}
+            search bar
+          {% endcomment %}
+
+          <form action="{{ routes.search_url }}" method="get" id="homepage-search-form">
+            <input
+              type="search"
+              name="q"
+              id="search-input"
+              placeholder="Enter part description or part number "
+              autocomplete="off"
+            >
+            <input type="hidden" name="type" value="product">
+            <span class="custom_close_button"> ×</span>
+          </form>
+        </div>
+        {% comment %}
+          right
+        {% endcomment %}
+        <div class="right">
+          {% comment %}
+            language selector
+          {% endcomment %}
+
+          <div class="language_selector same" id="langSelectorBtn" style="cursor: pointer;">
+            <!-- কারেন্ট বা অ্যাক্টিভ ল্যাঙ্গুয়েজের ফ্ল্যাগ ডাইনামিকালি এখানে বসবে -->
+            <img
+              class="flag"
+              src="https://flagcdn.com/w40/{{ localization.language.iso_code | replace: 'en', 'us' | replace: 'bn', 'bd' | replace: 'ja', 'jp' | replace: 'zh', 'cn' }}.png"
+              alt="{{ localization.language.endonym_name }}"
+              width="24"
+              height="16"
+            >
+            <span class="text only_this_text">{{ localization.language.endonym_name | capitalize }}</span>
+
+            <div class="language_selector_Container_Area same_Container_Area" id="langPopup" style="display: none;">
+              <div class="Header_Area">
+                <span class="header">Choose Language</span>
+                <button class="button" id="closeLangBtn" type="button">
+                  <span>Close </span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-x-circle-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="Link_Area language_form_change">
+                {%- form 'localization', id: 'LanguageForm', class: 'localization-form' -%}
+                  <input type="hidden" name="return_to" value="{{ request.path }}">
+
+                  <input
+                    type="hidden"
+                    name="locale_code"
+                    id="LocaleCodeInput"
+                    value="{{ localization.language.iso_code }}"
+                  >
+
+                  <ul class="custom-lang-list" style="list-style: none; padding: 0; margin: 0;">
+                    {%- for language in localization.available_languages -%}
+                      {% assign country_code = language.iso_code
+                        | replace: 'en', 'us'
+                        | replace: 'bn', 'bd'
+                        | replace: 'ja', 'jp'
+                        | replace: 'zh', 'cn'
+                      %}
+
+                      <li
+                        class="lang-item {% if language.iso_code == localization.language.iso_code %}active{% endif %}"
+                        data-value="{{ language.iso_code }}"
+                        style="display: flex; align-items: center; gap: 10px; padding: 10px; cursor: pointer;"
+                      >
+                        <img
+                          src="https://flagcdn.com/w40/{{ country_code }}.png"
+                          width="24"
+                          alt="{{ language.endonym_name }}"
+                        >
+
+                        <span class="lang-name">{{ language.endonym_name | capitalize }}</span>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endform -%}
+              </div>
+            </div>
+          </div>
+
+          {% comment %}
+            helo center
+          {% endcomment %}
+          <div class="help_center same">
+            <svg
+              x="0px"
+              y="0px"
+              width="28"
+              height="32"
+              viewBox="0 0 35 36.5"
+              class="header-link-open help-center-open svg "
+              aria-describedby="title"
+              role="presentation"
+            >
+                      <title>Open Help Center Menu</title>
+                      <style type="text/css">
+              	.st0{fill:none;stroke:#000000;stroke-width:2;stroke-linejoin:round;stroke-miterlimit:10;}
+              </style>
+              <path class="st0" d="M5,1h25c2.2,0,4,1.8,4,4v19c0,2.2-1.8,4-4,4H15.7l-7,7.2C8.1,35.9,7,35.4,7,34.5V28H5c-2.2,0-4-1.8-4-4V5
+              	C1,2.8,2.8,1,5,1z"></path>
+              <circle cx="10.5" cy="14.3" r="1.7"></circle>
+              <circle cx="17.5" cy="14.3" r="1.7"></circle>
+              <circle cx="24.5" cy="14.3" r="1.7"></circle>
+            </svg>
+            <span class="text"> Help Centre </span>
+
+            {% comment %}
+              Help Center Area
+            {% endcomment %}
+
+            <div class="help_center_Container_Area same_Container_Area">
+              {% comment %}---- Header Area {% endcomment %}
+              {% assign help_center_menu = section.settings.help_center %}
+              <div class="Header_Area">
+                <span class="header"> {{ help_center_menu.title }}</span>
+
+                <button class="button">
+                  <span> Close </span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-x-circle-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>
+                  </svg>
+                </button>
+              </div>
+              {% comment %} -------- Link Area --------- {% endcomment %}
+              <div class="Link_Area">
+                <ul>
+                  {% for link in help_center_menu.links %}
+                    <li>
+                      <a href="{{link.url }}"> {{ link.title }} </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+          {% comment %}
+            trade
+          {% endcomment %}
+          <div class="trade same">
+            <svg
+              x="0px"
+              y="0px"
+              width="28"
+              height="32"
+              viewBox="0 0 360.2 459.3"
+              class="header-link-open svg"
+              aria-describedby="title"
+              role="presentation"
+            >
+                      <title>Open Trade Menu</title>
+                      <style type="text/css">
+              	.trade{fill:none;stroke:#000000;stroke-width:26;stroke-miterlimit:10;}
+              </style>
+              <path class="trade" d="M180.1,444.5l-5.2-2.8c-1.6-0.9-40.5-22.4-80-56.2c-23.4-20-42.1-40.2-55.6-60C21.8,299.9,13,274.7,13,250.8
+              	V54.4l10.1-0.6c0.2,0,21.4-1.3,50.8-6.5c26.9-4.8,66.3-14,101.5-30.7l4.6-2.2l4.6,2.2c19.4,9.2,52.8,22,101.6,30.7
+              	c29.4,5.2,50.6,6.5,50.9,6.5l10.1,0.6l0,10.1v186.2c0,24-8.8,49.1-26.3,74.7c-13.5,19.8-32.2,40-55.6,60
+              	c-39.5,33.8-78.4,55.3-80,56.2L180.1,444.5z"></path>
+            </svg>
+            <span class="text"> Trade </span>
+
+            {% comment %}------ Trade area finish --------- {% endcomment %}
+
+            <div class="trade_Container_Area same_Container_Area">
+              {% comment %}---- Header Area {% endcomment %}
+              {% assign trade_menus = section.settings.trade_menu %}
+              <div class="Header_Area">
+                <span class="header"> {{ trade_menus.title }}</span>
+
+                <button class="button">
+                  <span> Close </span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-x-circle-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>
+                  </svg>
+                </button>
+              </div>
+              {% comment %} -------- Link Area --------- {% endcomment %}
+              <div class="Link_Area">
+                <ul>
+                  {% for link in trade_menus.links %}
+                    <li>
+                      <a href="{{link.url }}"> {{ link.title }} </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+          {% comment %}
+            account
+          {% endcomment %}
+          <div class="account same">
+            <svg
+              x="0px"
+              y="0px"
+              width="28"
+              height="32"
+              viewBox="0 0 81.4 96.9"
+              class="account-open svg"
+              aria-describedby="title"
+              role="presentation"
+            >
+                     <title>Open Account Menu</title>
+                     <path class="st1" d="M53.4,45.9c6.9-4.4,11.6-12.2,11.6-21C64.9,11.1,53.8,0,40.1,0S15.2,11.1,15.2,24.9c0,9,4.8,16.9,11.9,21.2
+              C10.7,50.6,0,63.3,0,80.1v13.8c0,1.7,1.3,3,3,3s3-1.3,3-3V80.1c0-14.8,10.7-29.7,34.7-29.7c24,0,34.7,14.9,34.7,29.7v13.8
+              c0,1.7,1.3,3,3,3s3-1.3,3-3V80.1C81.4,63,70.4,50.1,53.4,45.9z M21.2,24.9C21.2,14.5,29.7,6,40.1,6s18.9,8.5,18.9,18.9
+              c0,10.4-8.5,18.9-18.9,18.9S21.2,35.3,21.2,24.9z"></path>
+            </svg>
+            <span class="text">Account </span>
+
+            {% comment %}------ account ----------{% endcomment %}
+
+            <div class="account_Container_Area same_Container_Area">
+              {% comment %}---- Header Area {% endcomment %}
+              {% assign account_menu = section.settings.account_menu %}
+              <div class="Header_Area">
+                <span class="header"> {{ account_menu.title }}</span>
+
+                <button class="button">
+                  <span> Close </span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-x-circle-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>
+                  </svg>
+                </button>
+              </div>
+              {% comment %} -------- Link Area --------- {% endcomment %}
+              <div class="Link_Area">
+                <ul>
+                  {% for link in account_menu.links %}
+                    <li>
+                      <a href="{{link.url }}"> {{ link.title }} </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+          {% comment %}
+            cart
+          {% endcomment %}
+          <div class="cart same">
+            <svg
+              x="0px"
+              y="0px"
+              width="27"
+              height="32"
+              viewBox="0 0 84.3 101.2"
+              class="basket-open svg svg_svg"
+              aria-describedby="title"
+              role="presentation"
+            >
+                     <title>Basket</title>
+                     <path class="st1" d="M80.3,26.9c0-3.8-3.2-7-7-7H58.2v-3.7C58.2,7.3,51,0,42,0S25.8,7.3,25.8,16.2v3.7H11c-3.8,0-7,3.2-7,7L0,94.2
+              c0,3.9,3.2,7,7,7h70.3c3.8,0,7-3.1,7-7L80.3,26.9z M32.2,16.2c0-5.4,4.4-9.7,9.8-9.7s9.8,4.4,9.8,9.7v3.7H32.2V16.2z M77.3,94.7H7
+              c-0.2,0-0.5-0.2-0.5-0.4l4-67l0-0.2v-0.2c0-0.3,0.2-0.5,0.5-0.5h62.3c0.3,0,0.5,0.2,0.5,0.5v0.2l0,0.2l4,67
+              C77.8,94.6,77.6,94.7,77.3,94.7z"></path>
+            </svg>
+
+            {% comment %}----------- Cart Round Circle Here ----------- {% endcomment %}
+            <span class="cart_quantity_round_circle"> {{ cart.item_count }} </span>
+            {% comment %} --------- Cart Drawer Area ----------- {% endcomment %}
+            <div class="cart_Container_Area same_Container_Area">
+              {% comment %}---- Header Area {% endcomment %}
+
+              <div class="Header_Area">
+                <span class="header">MY CART</span>
+
+                <button class="button cart_Drawer_close_button">
+                  <span> Close </span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    class="bi bi-x-circle-fill"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>
+                  </svg>
+                </button>
+              </div>
+              {% comment %} -------- Link Area --------- {% endcomment %}
+              <div class="Cart_drader_parent">
+                <ul>
+                  {% for item in cart.items %}
+                    <li>
+                      <div class="cart_drawer_Container" data-cart-item-key="{{ item.key }}">
+                        <div class="image_area">
+                          <a href="{{ item.url }}">
+                            {% if item.image != blank %}
+                              <img src="{{ item.image | image_url: width: 150 }}" alt="{{ item.title }}">
+                            {% else %}
+                              {{ 'product-1' | placeholder_svg_tag }}
+                            {% endif %}
+                          </a>
+                        </div>
+
+                        <div class="cart_details">
+                          {% assign product_part_number = item.product.metafields.custom.product_part_number.value %}
+                          <a class="title" href="{{item.url }}">{{ item.title }}</a>
+
+                          {% if product_part_number != blank %}
+                            <span
+                              >Part No.
+                              {% for part_number in product_part_number %}
+                                {{ part_number -}}
+                                {%- unless forloop.last %}, {% endunless %}
+                              {% endfor %}
+                            </span>
+                          {% endif %}
+
+                          <span class="price">{{ item.price | money }} Exc VAT</span>
+                        </div>
+
+                        <div class="cart_action_area" style="display: flex; align-items: center; gap: 10px;">
+                          <input
+                            type="number"
+                            class="ajax-cart-qty-input"
+                            value="{{ item.quantity }}"
+                            min="0"
+                            data-item-key="{{ item.key }}"
+                            style="width: 60px;"
+                          >
+
+                          <a
+                            href="#"
+                            class="ajax-cart-remove-btn"
+                            data-item-key="{{ item.key }}"
+                            style="text-decoration: none; cursor: pointer;"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="16"
+                              height="16"
+                              fill="currentColor"
+                              class="bi bi-x-circle-fill"
+                              viewBox="0 0 16 16"
+                            >
+                              <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"/>
+                            </svg>
+                          </a>
+                        </div>
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+
+              {% comment %}------- Total price --------{% endcomment %}
+              <div class="cart_drawer_total_price_area">
+                <p>Subtotal Exc VAT</p>
+
+                <p>{{ cart.total_price | money }}</p>
+              </div>
+
+              {% comment %}------- Total price --------{% endcomment %}
+              <div class="cart_drawer_checkout_and_cart_page_url">
+                <a href="/checkout"> proceed to checkout </a>
+                <a href="{{routes.cart_url }}"> View & Edit Basket </a>
+              </div>
+            </div>
+          </div>
+
+          {% comment %}
+            search togggle on mobile
+          {% endcomment %}
+          <div class=" search_toggle_on_mobile same">
+            <svg
+              x="0px"
+              y="0px"
+              width="25"
+              height="31"
+              viewBox="0 0 74.7 101.5"
+              class="search-submit"
+              aria-describedby="title"
+              role="presentation"
+              onclick="showSearch()"
+              style="cursor: pointer;"
+            >
+                  <title>Rechercher</title>
+                  <path class="st1" d="M38.8,0C19,0,3,16,3,35.8c0,12,5.9,22.6,15,29.1L0.4,97.1c-0.8,1.5-0.3,3.3,1.2,4.1c0.5,0.3,1,0.4,1.4,0.4
+              c1.1,0,2.1-0.6,2.6-1.6l17.5-31.9c4.7,2.3,10.1,3.6,15.7,3.6c19.8,0,35.8-16,35.8-35.8S58.6,0,38.8,0z M38.8,65.7
+              C22.4,65.7,9,52.3,9,35.8C9,19.4,22.4,6,38.8,6c16.5,0,29.8,13.4,29.8,29.8C68.7,52.3,55.3,65.7,38.8,65.7z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {% comment %}
+        mobile menubar for Links
+      {% endcomment %}
+      <div class="mobile_menuBar_Container">
+        {% assign help_center_mobile_menus = section.settings.help_center %}
+        {% assign trade_mobile_menus = section.settings.trade_menu %}
+        {% assign account_mobile_menus = section.settings.account_menu %}
+        <details>
+          <summary>{{ help_center_mobile_menus.title }}</summary>
+
+          <ul>
+            {% for link in help_center_mobile_menus.links %}
+              <li>
+                <a href="{{link.url }}"> {{ link.title }} </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+
+        <details>
+          <summary>{{ trade_mobile_menus.title }}</summary>
+
+          <ul>
+            {% for link in trade_mobile_menus.links %}
+              <li>
+                <a href="{{link.url }}"> {{ link.title }} </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+
+        <details>
+          <summary>{{ account_mobile_menus.title }}</summary>
+
+          <ul>
+            {% for link in account_mobile_menus.links %}
+              <li>
+                <a href="{{link.url }}"> {{ link.title }} </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </details>
+      </div>
+      {% comment %}
+        search area
+      {% endcomment %}
+      <div class="navigationBar_search_content_area">
+        {% comment %}
+          Container Area
+        {% endcomment %}
+
+        {% comment %}
+          left side menu area
+        {% endcomment %}
+        <div class="left_side_menubar dextop">
+          <span> Manufacturers </span>
+          <ul>
+            {% if search.performed and search.results_count > 0 %}
+              {%- assign searched_collections = '' -%}
+              {% for item in search.results %}
+                {% if item.object_type == 'product' %}
+                  {% for collection in item.collections %}
+                    {% unless searched_collections contains collection.title %}
+                      <li>
+                        <a href="{{ collection.url }}">{{ collection.title }}</a>
+                      </li>
+                      {% capture searched_collections %}{{ searched_collections }},{{ collection.title }}{% endcapture %}
+                    {% endunless %}
+                  {% endfor %}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% for item in section.settings.search_bar_default_menu.links %}
+                <li>
+                  <a href="{{item.url }}"> {{ item.title }} </a>
+                </li>
+              {% endfor %}
+            {% endif %}
+          </ul>
+        </div>
+
+        {% comment %}
+          mobile er jonno
+        {% endcomment %}
+
+        <div class="left_side_menubar mobile">
+          <form action="/search" method="get" id="homepage-search-form">
+            <input
+              type="search"
+              name="q"
+              id="search-input"
+              placeholder="Enter part description or part number "
+              autocomplete="off"
+            >
+            <input type="hidden" name="type" value="product">
+            <span class="custom_close_button"> ×</span>
+          </form>
+        </div>
+
+        {% comment %}
+          cart area
+        {% endcomment %}
+
+        <div class="right_side_cart_area">
+          {% comment %}
+            heading area
+          {% endcomment %}
+          <div class="search_heading_and_button_area">
+            <span class="result">
+              {% if search.performed %}
+                {{ search.results_count }} MATCHES FOR "{{ search.terms }}"
+              {% else %}
+                Recommended Products
+              {% endif %}
+            </span>
+            {% if search.performed %}
+              <button class="search_button" onclick="window.location.reload();">CLEAR SEARCH</button>
+            {% else %}
+              <button class="search_button">CLEAR SEARCH</button>
+            {% endif %}
+          </div>
+
+          {% comment %}
+            result how much pagination
+          {% endcomment %}
+          <div class="result_of_pagination">
+            {% if search.performed %}
+              {% paginate search.results by 12 %}
+                Showing results for all manufacturers page {{ paginate.current_page }} of {{ paginate.pages }}
+              {% endpaginate %}
+            {% else %}
+
+            {% endif %}
+          </div>
+
+          {% comment %}
+            main product carts depand on product search ok
+          {% endcomment %}
+
+          <div class="main_products_grid">
+            {% if search.performed and search.results_count > 0 %}
+              {% paginate search.results by 12 %}
+                {% for item in search.results %}
+                  {% if item.object_type == 'product' %}
+                    {% render 'cart_design_for_search_page', product: item %}
+                  {% endif %}
+                {% endfor %}
+              {% endpaginate %}
+            {% else %}
+              {% for item in section.settings.search_bar_default_products %}
+                {% render 'cart_design_for_search_page', product: item %}
+              {% endfor %}
+            {% endif %}
+          </div>
+
+          {% comment %}
+            Pagination area
+          {% endcomment %}
+
+          <div class="search_page_pagination_area_Container">
+            {% if search.performed %}
+              {% paginate search.results by 12 %}
+                {% if paginate.pages > 1 %}
+                  {{ paginate | default_pagination }}
+                {% endif %}
+              {% endpaginate %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% comment %}
+        =====================================
+         Navigation Bar content area Finish
+         =========================================
+      {% endcomment %}
     </div>
   </div>
 </section>
@@ -16,6 +673,42 @@
       "id": "navigation_bar_width",
       "label": "Device Width ",
       "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_image",
+      "label": "Brand Image"
+    },
+    {
+      "type": "number",
+      "id": "brand_image_width",
+      "label": "Brand Image Width",
+      "default": 235
+    },
+    {
+      "type": "link_list",
+      "id": "search_bar_default_menu",
+      "label": "Search Bar Default Menus"
+    },
+    {
+      "type": "product_list",
+      "id": "search_bar_default_products",
+      "label": "Search Bar Default Products "
+    },
+    {
+      "type": "link_list",
+      "id": "help_center",
+      "label": "Help Center Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "trade_menu",
+      "label": "Trade Menu"
+    },
+    {
+      "type": "link_list",
+      "id": "account_menu",
+      "label": "Account Menu"
     }
   ],
   "presets": [

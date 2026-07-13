@@ -1,0 +1,46 @@
+{% style %}
+  .heading_section__content-{{ section.id }}{
+    background-color:{{ section.settings.background_color }};
+  }
+{% endstyle %}
+
+<section id="section-{{ section.id }}" class="heading_section ">
+  <div class="heading_section__inner  {% if section.settings.heading_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="heading_section__content heading_section__content-{{ section.id }}">
+      {% comment %} content area {% endcomment %}
+      <h2>{{ section.settings.text }}</h2>
+
+      {% comment %} content area  end {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Heading",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "heading_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Heading"
+    }
+  ]
+}
+{% endschema %}

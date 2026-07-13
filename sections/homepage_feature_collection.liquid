@@ -7,12 +7,15 @@
           {% if singe_collection.metafields.custom.collection_type.value contains 'accessories' %}
             <div class="single_collection">
               <a href="{{  singe_collection.url}}">
- {{ singe_collection.featured_image | image_url: width: 800 | image_tag: 
-  widths: '360, 540, 720, 900',
-  loading: 'lazy',
-  sizes: '(min-width: 768px) 50vw, 100vw',
-  class: 'responsive-img'
-}}
+                {{
+                  singe_collection.featured_image
+                  | image_url: width: 800
+                  | image_tag:
+                    widths: '360, 540, 720, 900',
+                    loading: 'lazy',
+                    sizes: '(min-width: 768px) 50vw, 100vw',
+                    class: 'responsive-img'
+                }}
                 <span> {{ singe_collection.title }} </span>
               </a>
             </div>
@@ -22,7 +25,7 @@
         <div class="single_collection single_collection_button">
           <a href="{{ routes.collections_url }}">
             <img src="https://agrilineproducts.com/static/version1781174293/frontend/AgrilineProducts/default/en_GB/images/svg/plus.svg">
-            <span> {{  section.settings.text }} </span>
+            <span> {{ section.settings.text }} </span>
           </a>
         </div>
       </div>
@@ -43,19 +46,16 @@
       "default": false
     },
     {
-    "type": "collection_list",
-    "id": "collection_list",
-    "label": "Select Collection"
-    
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Select Collection"
     },
     {
-    "type": "text",
-    "id": "text",
-    "label": "Button Label",
-    "default":"View All Accessories"
-    
+      "type": "text",
+      "id": "text",
+      "label": "Button Label",
+      "default": "View All Accessories"
     }
-    
   ],
 
   "presets": [

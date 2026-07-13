@@ -1,0 +1,83 @@
+{% style %}
+  .featured_collection_carosule_section__content-{{ section.id }} {
+    background-color:{{ section.settings.background_color }};
+  }
+{% endstyle %}
+
+<section id="section-{{ section.id }}" class="featured_collection_carosule_section ">
+  <div class="featured_collection_carosule_section__inner  {% if section.settings.featured_collection_carosule_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="featured_collection_carosule_section__content featured_collection_carosule_section__content-{{ section.id }}">
+      {% comment %} content area {% endcomment %}
+      <collection-carosule
+        class="custom-swiper-container custom-swiper-container_featured_collection_carosule"
+        data-desktop-slides="8"
+        data-slide-group="8"
+        data-space-between="10"
+      >
+        <div class="swiper main-swiper-holder">
+          <div class="swiper-wrapper">
+            {% for single_collection in section.settings.collection_list %}
+              <div class="swiper-slide featured_collection_carosule_section__content_swiper_slide">
+                <div class="product-card-item">
+                  <a href="{{ single_collection.url }}">
+                    {{
+                      single_collection.featured_image
+                      | image_url: width: 114
+                      | image_tag: alt: single_collection.title, loading: 'lazy'
+                    }}
+                    <span>{{ single_collection.title }}</span>
+                  </a>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="custom-slider-navigation">
+          <div class="custom-swiper-btn-prev">
+            <span class="default-arrow">
+                <img src="https://cdn.shopify.com/s/files/1/1062/9781/9468/files/double-arrows-left.svg?v=1782383210">
+            </span>
+          </div>
+          <div class="custom-swiper-btn-next">
+            <span class="default-arrow">
+                <img src="https://cdn.shopify.com/s/files/1/1062/9781/9468/files/double-arrows-right.svg?v=1782383283">
+            </span>
+          </div>
+        </div>
+      </collection-carosule>
+      {% comment %} content area {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Carosule",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "featured_collection_carosule_width",
+      "label": "Device Width ",
+      "default": false
+    },
+
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collection List"
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Collection Carosule"
+    }
+  ]
+}
+{% endschema %}

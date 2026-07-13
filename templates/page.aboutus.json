@@ -1,0 +1,44 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "about_page_section": {
+      "type": "about_page_section",
+      "blocks": {
+        "side_bar_menu_JGEdcj": {
+          "type": "side_bar_menu",
+          "settings": {
+            "select_sidebar_links": "agriline"
+          }
+        },
+        "side_bar_menu_cRQf8x": {
+          "type": "side_bar_menu",
+          "settings": {
+            "select_sidebar_links": "customers"
+          }
+        }
+      },
+      "block_order": [
+        "side_bar_menu_JGEdcj",
+        "side_bar_menu_cRQf8x"
+      ],
+      "settings": {
+        "contact_page_section_width": false,
+        "page_heading": "About Us",
+        "banner_area": "shopify://shop_images/about-us-banner.jpg",
+        "banner_text": "Leading suppliers of tractor parts & accessories",
+        "content_area": "<p>Based in the heart of England, Agriline Products Ltd is one of the largest and most professional suppliers of vintage and classic tractor spare parts in the country. We pride ourselves on our service, supplying both retail and trade. Coupled with our vast range of stock and our professional staff's extensive knowledge, we can help you find the parts you need quickly, all from one place and at a competitive price.</p><p> </p><p>Founded in 2000 at the bottom of a garden, Agriline Products Ltd has grown year on year to become one of the largest suppliers to the tractor spares market worldwide. In July 2012, we moved into a larger warehouse in order to provide our customers with even more top quality tractor parts. We are also happy to supply parts worldwide with satisfied customers in Europe, the Middle East, Africa, Australasia, and the US.</p><p> </p><p>Excellent product quality and customer service are the most important attributes to us; all of our sales team have outstanding knowledge and enthusiasm about tractors. All of the parts we develop or purchase are tested on the appropriate models before sale. We also offer an extended warranty on all of our exclusive products. We do not believe in purchasing lower quality products just to obtain a lower price; the hassle caused by inferior products is not worth the initial saving.</p><p> </p><p>In 2024, as demand in the African market has grown, we have opened another office and warehouse in the Western Cape of South Africa. This investment allows us to serve the African market with shorter waiting times and pain-free importing of goods thanks to the SADC trade agreement. You can visit our South African website here: <a href=\"https://www.agrilineproducts.co.za/\" target=\"_blank\">https://www.agrilineproducts.co.za/</a></p>"
+      }
+    }
+  },
+  "order": [
+    "about_page_section"
+  ]
+}

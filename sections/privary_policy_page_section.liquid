@@ -1,0 +1,117 @@
+
+<section id="section-{{ section.id }}" class="privary_policy_page_section ">
+  <div class="privary_policy_page_section__inner  {% if section.settings.privary_policy_page_section_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="privary_policy_page_section__content privary_policy_page_section__content-{{ section.id }}">
+      {% comment %} content area start  {% endcomment %}
+
+      {% comment %}
+        header area
+      {% endcomment %}
+      <div class="contact_page_section__content_Header_Area">
+        <h1>{{ section.settings.page_heading }}</h1>
+      </div>
+
+      {% comment %}
+        Main contact page area
+      {% endcomment %}
+
+      <div class="page_main_content_area_Container page_main_content_area_Container_about_page">
+        {% comment %}
+          side bar area
+        {% endcomment %}
+        <div class="page_main_content_area_SideBar_Area">
+          <div class="only_mobile_button">
+            <span> Menu </span>
+            <img src="https://agrilineproducts.com/static/version1781174293/frontend/AgrilineProducts/default/en_GB/images/svg/expand.svg">
+          </div>
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'side_bar_menu' %}
+                <div class="menu">
+                  {% assign selected_links = block.settings.select_sidebar_links %}
+                  <h3>{{ selected_links.title }}</h3>
+
+                  <ul>
+                    {% for link in selected_links.links %}
+                      <li>
+                        <a href="{{ link.url }}">
+                          {{ link.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+
+        {% comment %}
+          main content area
+        {% endcomment %}
+        <div class="page_main_content_area_MainContent_area">
+          <div class="contact_page_store_information privacy_policy_infromation">
+
+          <div class="content_area"> {{ section.settings.page_content }}  </div>
+
+
+            
+
+          </div>
+        </div>
+      </div>
+
+      {% comment %} content area end   {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Privacy Policy",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "term_and_condition_section_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Page Related Content"
+    },
+    {
+      "type": "text",
+      "id": "page_heading",
+      "label": "Page Heading"
+    },
+    {
+    "type": "richtext",
+    "id": "page_content",
+    "label": "Page Content"
+    
+    }
+
+
+  ],
+  "blocks": [
+    {
+      "name": "Side Bar Menu",
+      "type": "side_bar_menu",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "select_sidebar_links",
+          "label": "Select Sidebar Links"
+        }
+      ]
+    }
+
+  ],
+
+  "presets": [
+    {
+      "name": "Privacy Policy"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,15 @@
+{
+
+"name":"WISH LIST ",
+"sections":{
+"wishlish_main_section":{
+    "type":"wishlish_main_section"
+}
+},
+"order":[
+"wishlish_main_section"
+
+]
+
+
+}

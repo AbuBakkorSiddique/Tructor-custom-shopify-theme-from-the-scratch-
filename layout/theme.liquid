@@ -138,8 +138,6 @@
       style is finish
     {% endcomment %}
 
-
-
     {%- unless settings.select_body_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
       <link rel="preload" as="font" href="{{ settings.select_body_font | font_url }}" type="font/woff2" crossorigin>
@@ -150,29 +148,21 @@
       <link rel="preload" as="font" href="{{ settings.select_heading_font | font_url }}" type="font/woff2" crossorigin>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
     {%- endunless -%}
-
-
   </head>
   <body>
-
-
-     
     {% sections 'header-group' %}
 
     {{ content_for_layout }}
-   
-   {% section 'fotter_section' %}
-     
-
-
+    {% section 'universal_popup' %}
+    {%  section 'overlary' %}
+    {% section 'normal_text_content' %}
+    {% section 'subscribe_section' %}
+    {% section 'fotter_section' %}
 
     {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
-   
-  {{ 'theme.css' | asset_url | stylesheet_tag }}
-  <script src="{{ 'theme.js' | asset_url }}" defer></script>
 
-
-
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
   </body>
 </html>

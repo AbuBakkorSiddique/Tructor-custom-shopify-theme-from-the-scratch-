@@ -59,6 +59,30 @@
           "youtube": "/",
           "whats_app_link": "#"
         }
+      },
+      "normal_text_content": {
+        "type": "normal_text_content",
+        "blocks": {
+          "content_PBxytM": {
+            "type": "content",
+            "settings": {
+              "text": "All parts listed are Agriline Parts and are not manufactured by the original equipment manufacturer unless otherwise stated. Original equipment names, part numbers and descriptions are quoted for reference purposes only and are not listed to suggest that they are made by the original equipment manufacturer"
+            }
+          }
+        },
+        "block_order": [
+          "content_PBxytM"
+        ],
+        "settings": {
+          "normal_text_content_section_width": false,
+          "background_color": "#DCDCDC"
+        }
+      },
+      "subscribe_section": {
+        "type": "subscribe_section",
+        "settings": {
+          "subscribe_section_width": false
+        }
       }
     },
     "content_for_index": [],

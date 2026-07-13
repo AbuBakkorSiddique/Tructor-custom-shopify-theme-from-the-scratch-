@@ -1,0 +1,66 @@
+<div class="universal_popup_Container">
+  <div class="universal_popup_Container_child">
+    {% comment  %}
+ div one 
+    {%endcomment  %}
+    <div class="div_one">
+      <button class="button universal_popup_close_button">
+        <span> Close </span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          fill="currentColor"
+          class="bi bi-x-circle-fill"
+          viewBox="0 0 16 16"
+        >
+          <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"></path>
+        </svg>
+      </button>
+    </div>
+
+    {% comment  %}
+    div two 
+    {%endcomment  %}
+    <div class="div_tow">
+      <svg
+        version="1.1"
+        id="Layer_4"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+        x="0px"
+        y="0px"
+        width="52px"
+        height="52px"
+        viewBox="0 0 52 52"
+        style="enable-background:new 0 0 52 52;"
+        xml:space="preserve"
+      >
+        <g>
+        <g>
+            <path style="fill:#FFFFFF;" d="M26,3.1c12.6,0,22.9,10.3,22.9,22.9S38.6,48.9,26,48.9S3.1,38.6,3.1,26S13.4,3.1,26,3.1 M26,0
+                C11.6,0,0,11.6,0,26s11.6,26,26,26s26-11.6,26-26S40.4,0,26,0L26,0z"></path>
+        </g>
+            <polygon style="fill:#FFFFFF;" points="36,16.9 20.5,32.4 15.2,27.1 12.8,29.5 18.1,34.8 20.5,37.2 23,34.8 38.5,19.3"></polygon>
+        </g>
+      </svg>
+
+      <span> ADDED TO BASKET </span>
+    </div>
+
+    {% comment %}
+      div three 
+    {% endcomment %}
+    <div class="div_three">
+        <div class="link">
+            <a class="universal_popup_close_button"> Continue Shopping </a>
+            <a href="/checkout"> Proceed To Checkout </a>
+
+        </div>
+        <div>
+             <a href="{{ routes.cart_url }}">View & Edit Basket  </a>
+        </div>
+
+    </div>
+  </div>
+</div>

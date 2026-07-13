@@ -1,0 +1,39 @@
+<section id="section-{{ section.id }}" class="collections_main_two_section ">
+  <div class="collections_main_two_section__inner  {% if section.settings.collections_main_two_width == true %} page-width {% else %} device-width {% endif %}">
+    <div class="collections_main_two_section__content ">
+      {% comment %} content area {% endcomment %}
+       {%  assign collection_header_content = collection.metafields.custom.collection_header_content.value %}
+      {%  assign child_collection = collection.metafields.custom.child_collections.value%}
+       {% render 'collections_main_two',collection_title:section.settings.text,collection_header_content:collection_header_content,child_collection:child_collection %}
+   
+      {% comment %} content area {% endcomment %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Main(two)",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "collections_main_two_width",
+      "label": "Device Width ",
+      "default": false
+    },
+    {
+    "type": "text",
+    "id": "text",
+    "label": "Header",
+    "default":"Accessories"
+    
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Collection Main(two)"
+    }
+  ]
+}
+{% endschema %}

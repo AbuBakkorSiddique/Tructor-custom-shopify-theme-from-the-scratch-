@@ -13,19 +13,45 @@
   "sections": {
     "announcement_bar": {
       "type": "announcement_bar",
-      "settings": {}
+      "settings": {
+        "announcement_bar_text": "Need Help? Call +44 (0)1527 579 111",
+        "announcement_bar_full_width": false
+      }
     },
     "navigation_bar": {
       "type": "navigation_bar",
-      "settings": {}
+      "settings": {
+        "navigation_bar_width": false,
+        "brand_image": "shopify://shop_images/logo.png",
+        "brand_image_width": 235,
+        "search_bar_default_menu": "search-bar-default-menus",
+        "search_bar_default_products": [
+          "brandstoffilter-fendt-700-vario",
+          "koelvloeistof-concentraat-5-liter-rood",
+          "oliefilter-massey-ferguson-300-serie"
+        ],
+        "help_center": "help-center",
+        "trade_menu": "trade",
+        "account_menu": "account"
+      }
     },
     "nav_section": {
       "type": "nav_section",
-      "settings": {}
+      "settings": {
+        "nav_section_width": false,
+        "accessories": "accessories",
+        "tractor_Parts": "tractor-all-parts",
+        "accessories_see_All_Link": "shopify://collections",
+        "tractor_parts_see_All_Link": "shopify://collections/atv-accessories"
+      }
     },
     "header_contact_banner": {
       "type": "header_contact_banner",
-      "settings": {}
+      "settings": {
+        "header_contact_banner_width": false,
+        "phone_number": "01527 579 111",
+        "gmail": "sales@agrilineproducts.com"
+      }
     }
   },
   "order": [
